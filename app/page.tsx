@@ -98,7 +98,7 @@ export default function Home() {
                 System ogląda zdjęcie jak wykonawca: liczy metry płytek, zauważa stare instalacje i dolicza gruz, chemię i przygotowanie podłoża.
               </p>
               <div className="flex flex-wrap items-center gap-4">
-                <a href="/login" className="btn-glow inline-flex min-h-14 items-center gap-2 rounded-2xl bg-accent px-7 text-[17px] font-bold text-white hover:bg-accent-hover hover:text-white">
+                <a href="/login?nowe=1" className="btn-glow inline-flex min-h-14 items-center gap-2 rounded-2xl bg-accent px-7 text-[17px] font-bold text-white hover:bg-accent-hover hover:text-white">
                   Wyceń za darmo <span aria-hidden="true">→</span>
                 </a>
                 <span className="text-sm text-muted">3 wyceny gratis, bez karty</span>
@@ -204,7 +204,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <a href="/login" className="mt-auto block w-full rounded-2xl border border-line-strong py-3.5 text-center text-sm font-semibold text-ink transition hover:bg-white/5 hover:text-ink">
+              <a href="/login?nowe=1" className="mt-auto block w-full rounded-2xl border border-line-strong py-3.5 text-center text-sm font-semibold text-ink transition hover:bg-white/5 hover:text-ink">
                 Zacznij za darmo
               </a>
             </div>
@@ -225,7 +225,7 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                <a href="/login" className="btn-glow mt-auto block w-full rounded-2xl bg-accent py-3.5 text-center text-sm font-semibold text-white hover:bg-accent-hover hover:text-white">
+                <a href="/login?nowe=1" className="btn-glow mt-auto block w-full rounded-2xl bg-accent py-3.5 text-center text-sm font-semibold text-white hover:bg-accent-hover hover:text-white">
                   Zacznij od 3 darmowych wycen
                 </a>
               </div>
@@ -263,7 +263,7 @@ export default function Home() {
           <p className="mx-auto mb-10 max-w-md text-lg text-ink-2">
             Sprawdź, ile powinien kosztować remont, zanim zadzwonisz po oferty. Pierwsze 3 wyceny za darmo.
           </p>
-          <a href="/login" className="btn-glow inline-flex min-h-14 items-center gap-2 rounded-2xl bg-accent px-9 text-[17px] font-bold text-white hover:bg-accent-hover hover:text-white">
+          <a href="/login?nowe=1" className="btn-glow inline-flex min-h-14 items-center gap-2 rounded-2xl bg-accent px-9 text-[17px] font-bold text-white hover:bg-accent-hover hover:text-white">
             Wyceń mój remont <span aria-hidden="true">→</span>
           </a>
           <p className="mt-5 text-sm text-muted">Bez karty · wynik w ok. 30 s · pytania: {CONTACT_EMAIL}</p>

@@ -28,6 +28,6 @@ const PATHS = [
 export default function sitemap(): MetadataRoute.Sitemap {
   return PATHS.map((path) => ({
     url: BASE + path,
-    lastModified: UPDATED,
+    lastModified: path === "/ile-kosztuje-remont-mieszkania" ? new Date("2026-12-23") : UPDATED,
   }));
 }

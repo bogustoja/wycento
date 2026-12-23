@@ -181,7 +181,7 @@ export default function RenovationCalculator({ initialRoom = 'lazienka', initial
                   Zrób zdjęcie — AI zobaczy stan ścian, instalacji i podłogi, rozpisze, co trzeba zrobić, i doliczy ukryte koszty. 3 wyceny za darmo.
                 </p>
                 <a
-                  href="/login?utm_source=kalkulator&utm_medium=cta"
+                  href="/login?nowe=1&utm_source=kalkulator&utm_medium=cta"
                   className="mt-3 inline-block rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-accent-hover hover:text-white"
                 >
                   Wyceń ze zdjęcia za darmo →

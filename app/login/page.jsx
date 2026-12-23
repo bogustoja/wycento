@@ -38,6 +38,14 @@ export default function LoginPage() {
   // Link z maila resetującego otwiera /login?code=…; klient Supabase sam wymienia kod na sesję
   // i emituje PASSWORD_RECOVERY. Wcześniej nic tego nie łapało — user zostawał na formularzu logowania
   // i nie miał jak ustawić nowego hasła.
+  // Przyciski „Wyceń za darmo” prowadzą na /login?nowe=1 — od razu pokazujemy rejestrację.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has('nowe')) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setIsRegister(true)
+    }
+  }, [])
+
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
       if (event === 'PASSWORD_RECOVERY') {

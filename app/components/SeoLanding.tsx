@@ -55,7 +55,7 @@ export default function SeoLanding(p: Props) {
   return (
     <main className="min-h-screen bg-bg text-ink">
       <FaqJsonLd faq={p.faq} />
-      <SiteHeader cta={{ href: '/login', label: p.ctaNav }} />
+      <SiteHeader cta={{ href: '/login?nowe=1', label: p.ctaNav }} />
 
       <div className="max-w-4xl mx-auto px-6 py-12">
         <div className="mb-12">
@@ -75,7 +75,7 @@ export default function SeoLanding(p: Props) {
             <div className="font-serif text-xl font-bold text-white mb-1">Wrzuć zdjęcie, wpisz miasto</div>
             <div className="text-sm text-muted">Widełki z podziałem na robociznę i materiały w ok. 30 sekund. 3 wyceny za darmo.</div>
           </div>
-          <a href="/login" className="flex-shrink-0 bg-accent text-white px-6 py-3.5 rounded-xl font-semibold text-sm hover:bg-accent-hover transition shadow-lg shadow-accent/30 whitespace-nowrap">
+          <a href="/login?nowe=1" className="flex-shrink-0 bg-accent text-white px-6 py-3.5 rounded-xl font-semibold text-sm hover:bg-accent-hover transition shadow-lg shadow-accent/30 whitespace-nowrap">
             Wyceń za darmo →
           </a>
         </div>
@@ -139,7 +139,7 @@ export default function SeoLanding(p: Props) {
         <section className="bg-surface-2 border border-line rounded-2xl p-8 text-center">
           <h2 className="font-serif text-2xl font-bold mb-3">{p.ctaTitle}</h2>
           <p className="text-muted text-sm mb-6 max-w-lg mx-auto">{p.ctaText}</p>
-          <a href="/login" className="inline-flex items-center gap-2 bg-accent text-white px-8 py-4 rounded-xl font-semibold hover:bg-accent-hover transition shadow-lg shadow-accent/30">
+          <a href="/login?nowe=1" className="inline-flex items-center gap-2 bg-accent text-white px-8 py-4 rounded-xl font-semibold hover:bg-accent-hover transition shadow-lg shadow-accent/30">
             {p.ctaButton}
           </a>
           <div className="flex justify-center gap-5 mt-4 text-xs text-muted">

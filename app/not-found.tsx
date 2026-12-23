@@ -27,7 +27,7 @@ export default function NotFound() {
             <a href="/" className="bg-accent text-white px-6 py-3 rounded-xl font-semibold hover:bg-accent-hover hover:text-white transition btn-glow">
               Strona główna
             </a>
-            <a href="/login" className="border border-line bg-surface px-6 py-3 rounded-xl font-semibold text-ink-2 hover:bg-surface-2 transition">
+            <a href="/login?nowe=1" className="border border-line bg-surface px-6 py-3 rounded-xl font-semibold text-ink-2 hover:bg-surface-2 transition">
               Wyceń remont ze zdjęcia
             </a>
           </div>

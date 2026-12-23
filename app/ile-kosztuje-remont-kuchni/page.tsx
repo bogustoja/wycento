@@ -47,7 +47,7 @@ export default function RemontKuchni() {
   return (
     <main className="min-h-screen bg-bg text-ink">
       <FaqJsonLd faq={FAQ} />
-      <SiteHeader cta={{ href: '/login', label: 'Wyceń swoją kuchnię →' }} />
+      <SiteHeader cta={{ href: '/login?nowe=1', label: 'Wyceń swoją kuchnię →' }} />
 
       <div className="max-w-4xl mx-auto px-6 py-12">
         <div className="mb-12">
@@ -69,7 +69,7 @@ export default function RemontKuchni() {
             <div className="font-serif text-xl font-bold text-white mb-1">Zrób zdjęcie swojej kuchni</div>
             <div className="text-sm text-muted">Nasz system wyceni remont z cenami dla Twojego miasta w 30 sekund.</div>
           </div>
-          <a href="/login" className="flex-shrink-0 bg-accent text-white px-6 py-3.5 rounded-xl font-semibold text-sm hover:bg-accent-hover transition shadow-lg shadow-accent/30 whitespace-nowrap">
+          <a href="/login?nowe=1" className="flex-shrink-0 bg-accent text-white px-6 py-3.5 rounded-xl font-semibold text-sm hover:bg-accent-hover transition shadow-lg shadow-accent/30 whitespace-nowrap">
             Wyceń za darmo →
           </a>
         </div>
@@ -136,7 +136,7 @@ export default function RemontKuchni() {
           <p className="text-muted text-sm mb-6 max-w-lg mx-auto">
             Wrzuć zdjęcie kuchni, podaj miasto. Nasz system poda widełki dopasowane do Twojej lokalizacji — w 30 sekund, za darmo.
           </p>
-          <a href="/login" className="inline-flex items-center gap-2 bg-accent text-white px-8 py-4 rounded-xl font-semibold hover:bg-accent-hover transition shadow-lg shadow-accent/30">
+          <a href="/login?nowe=1" className="inline-flex items-center gap-2 bg-accent text-white px-8 py-4 rounded-xl font-semibold hover:bg-accent-hover transition shadow-lg shadow-accent/30">
             Wyceń moją kuchnię za darmo →
           </a>
           <div className="flex justify-center gap-5 mt-4 text-xs text-muted">

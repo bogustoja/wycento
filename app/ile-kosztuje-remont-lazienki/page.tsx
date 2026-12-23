@@ -47,7 +47,7 @@ export default function RemontLazienki() {
   return (
     <main className="min-h-screen bg-bg text-ink">
       <FaqJsonLd faq={FAQ} />
-      <SiteHeader cta={{ href: '/login', label: 'Wyceń swoją łazienkę →' }} />
+      <SiteHeader cta={{ href: '/login?nowe=1', label: 'Wyceń swoją łazienkę →' }} />
 
       <div className="max-w-4xl mx-auto px-6 py-12">
 
@@ -73,7 +73,7 @@ export default function RemontLazienki() {
             <div className="text-sm text-muted">Nasz system wyceni remont z cenami dla Twojego miasta w 30 sekund.</div>
           </div>
           <a
-            href="/login"
+            href="/login?nowe=1"
             className="flex-shrink-0 bg-accent text-white px-6 py-3.5 rounded-xl font-semibold text-sm hover:bg-accent-hover transition shadow-lg shadow-accent/30 whitespace-nowrap"
           >
             Wyceń za darmo →
@@ -151,7 +151,7 @@ export default function RemontLazienki() {
             Zamiast tabelek — wrzuć zdjęcie swojej łazienki i podaj miasto. Nasz system poda widełki dopasowane do Twojej lokalizacji w 30 sekund. 3 pierwsze wyceny za darmo.
           </p>
           <a
-            href="/login"
+            href="/login?nowe=1"
             className="inline-flex items-center gap-2 bg-accent text-white px-8 py-4 rounded-xl font-semibold hover:bg-accent-hover transition shadow-lg shadow-accent/30"
           >
             Wyceń moją łazienkę za darmo →

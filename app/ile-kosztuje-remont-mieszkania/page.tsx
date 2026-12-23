@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import SeoLanding from '../components/SeoLanding'
 
 export const metadata: Metadata = {
-  title: 'Ile kosztuje remont mieszkania? Ceny za m² 2026 | WyceńTo',
-  description: 'Koszt remontu mieszkania w 2026: odświeżenie, remont średni i generalny — ceny za m², przykład dla 50 m², z czego składa się kwota i ile zostawić rezerwy.',
+  title: 'Koszt remontu mieszkania 2026 — ile na remont? Ceny za m²',
+  description: 'Ile przeznaczyć na remont mieszkania w 2026? Od 500 do 3500 zł/m². Przykład dla 50 m²: 25–175 tys. zł. Darmowy kalkulator bez logowania.',
 }
 
 export default function RemontMieszkania() {

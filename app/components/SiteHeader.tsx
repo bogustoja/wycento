@@ -25,7 +25,14 @@ export default function SiteHeader({
           ))}
           {cta && (
             <a href={cta.href} className="min-w-0 truncate whitespace-nowrap rounded-full bg-ink px-3 py-2 text-xs font-semibold sm:px-4 sm:text-sm text-bg transition-colors hover:bg-white hover:text-bg">
-              {cta.label}
+              {cta.label.startsWith('Wyceń') && cta.label.length > 18 ? (
+                <>
+                  <span className="sm:hidden">Wyceń za darmo</span>
+                  <span className="hidden sm:inline">{cta.label}</span>
+                </>
+              ) : (
+                cta.label
+              )}
             </a>
           )}
         </nav>

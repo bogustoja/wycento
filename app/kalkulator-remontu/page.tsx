@@ -85,7 +85,7 @@ export default function KalkulatorRemontu() {
     <main className="min-h-screen bg-bg text-ink">
       <FaqJsonLd faq={FAQ} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(APP_JSON_LD) }} />
-      <SiteHeader cta={{ href: '/login', label: 'Wyceń ze zdjęcia →' }} />
+      <SiteHeader cta={{ href: '/login?nowe=1', label: 'Wyceń ze zdjęcia →' }} />
 
       <div className="mx-auto max-w-5xl px-6 py-12">
         <div className="mb-10">
@@ -159,7 +159,7 @@ export default function KalkulatorRemontu() {
             AI obejrzy je jak kierownik ekipy przy pierwszych oględzinach i rozpisze wycenę dla Twojego pomieszczenia i miasta. 3 wyceny za darmo, bez karty.
           </p>
           <a
-            href="/login?utm_source=kalkulator&utm_medium=bottom"
+            href="/login?nowe=1&utm_source=kalkulator&utm_medium=bottom"
             className="inline-block rounded-xl bg-accent px-7 py-3.5 font-semibold text-white transition hover:bg-accent-hover hover:text-white"
           >
             Wyceń ze zdjęcia za darmo →

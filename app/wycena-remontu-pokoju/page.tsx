@@ -42,7 +42,7 @@ export default function RemontPokoju() {
   return (
     <main className="min-h-screen bg-bg text-ink">
       <FaqJsonLd faq={FAQ} />
-      <SiteHeader cta={{ href: '/login', label: 'Wyceń swój pokój →' }} />
+      <SiteHeader cta={{ href: '/login?nowe=1', label: 'Wyceń swój pokój →' }} />
 
       <div className="max-w-4xl mx-auto px-6 py-12">
         <div className="mb-12">
@@ -64,7 +64,7 @@ export default function RemontPokoju() {
             <div className="font-serif text-xl font-bold text-white mb-1">Zrób zdjęcie swojego pokoju</div>
             <div className="text-sm text-muted">Nasz system wyceni remont z cenami dla Twojego miasta w 30 sekund.</div>
           </div>
-          <a href="/login" className="flex-shrink-0 bg-accent text-white px-6 py-3.5 rounded-xl font-semibold text-sm hover:bg-accent-hover transition shadow-lg shadow-accent/30 whitespace-nowrap">
+          <a href="/login?nowe=1" className="flex-shrink-0 bg-accent text-white px-6 py-3.5 rounded-xl font-semibold text-sm hover:bg-accent-hover transition shadow-lg shadow-accent/30 whitespace-nowrap">
             Wyceń za darmo →
           </a>
         </div>
@@ -110,7 +110,7 @@ export default function RemontPokoju() {
         <section className="bg-surface-2 border border-line rounded-2xl p-8 text-center">
           <h2 className="font-serif text-2xl font-bold mb-3">Wycena pokoju ze zdjęcia</h2>
           <p className="text-muted text-sm mb-6 max-w-lg mx-auto">3 pierwsze wyceny za darmo, bez karty kredytowej. Wynik w 30 sekund z cenami dla Twojego miasta.</p>
-          <a href="/login" className="inline-flex items-center gap-2 bg-accent text-white px-8 py-4 rounded-xl font-semibold hover:bg-accent-hover transition shadow-lg shadow-accent/30">
+          <a href="/login?nowe=1" className="inline-flex items-center gap-2 bg-accent text-white px-8 py-4 rounded-xl font-semibold hover:bg-accent-hover transition shadow-lg shadow-accent/30">
             Wyceń mój pokój za darmo →
           </a>
         </section>
