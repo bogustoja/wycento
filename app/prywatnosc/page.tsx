@@ -72,7 +72,7 @@ export default function Prywatnosc() {
 
       <section>
         <h2>7. Pliki cookies i statystyki</h2>
-        <p>Używamy wyłącznie plików cookies niezbędnych do działania Serwisu — utrzymują zalogowanie (Supabase Auth) i pamiętają wybrany język. Nie używamy cookies reklamowych ani śledzących, dlatego nie wyświetlamy banera zgody.</p>
+        <p>Używamy wyłącznie plików cookies niezbędnych do działania Serwisu — utrzymują zalogowanie (Supabase Auth) i pamiętają wybrany język oraz, jeśli je wpiszesz, dane firmy na raport PDF. Nie używamy cookies reklamowych ani śledzących, dlatego nie wyświetlamy banera zgody.</p>
         <p>Aplikacja iOS nie zawiera reklam, analityki ani narzędzi śledzących. Sesję logowania przechowuje tylko na Twoim urządzeniu.</p>
         <p>Do liczenia odwiedzin używamy Vercel Web Analytics, które nie zapisuje cookies i nie identyfikuje użytkowników — zlicza zanonimizowane odsłony stron.</p>
       </section>

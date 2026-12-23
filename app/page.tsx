@@ -44,6 +44,7 @@ const HOME_FAQ = [
 const NAV = [
   { href: '#jak-dziala', label: 'Jak działa' },
   { href: '#cennik', label: 'Cennik' },
+  { href: '/dla-ekip', label: 'Dla ekip' },
   { href: '#pytania', label: 'Pytania' },
   { href: '/en', label: 'English' },
 ]
@@ -218,7 +219,7 @@ export default function Home() {
                 </div>
                 <div className="mb-7 text-sm text-muted">miesięcznie · anuluj, kiedy chcesz</div>
                 <ul className="mb-8 space-y-3">
-                  {['Nielimitowane wyceny', 'Podgląd na ekranie', 'Historia wycen', 'Raport PDF do pobrania', 'Priorytetowa obsługa'].map((item) => (
+                  {['Nielimitowane wyceny', 'Podgląd na ekranie', 'Historia wycen', 'Raport PDF, także z nazwą Twojej firmy', 'Priorytetowa obsługa'].map((item) => (
                     <li key={item} className="flex items-center gap-3 text-sm text-ink-2">
                       <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-accent-2/15 text-xs text-accent-2">✓</span>
                       {item}

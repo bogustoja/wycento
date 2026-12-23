@@ -9,7 +9,7 @@ import { PAYMENTS_ENABLED } from '../lib/site'
 
 const FEATURES = [
   { text: 'Nielimitowane wyceny — bez limitów', highlight: true },
-  { text: 'Pobieranie raportów PDF', highlight: false },
+  { text: 'Raporty PDF, także z nazwą Twojej firmy', highlight: false },
   { text: 'Historia wszystkich wycen', highlight: false },
   { text: 'Ceny dla każdego miasta w Polsce', highlight: false },
   { text: 'Priorytetowa obsługa e-mail', highlight: false },

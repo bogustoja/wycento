@@ -7,11 +7,12 @@ const BASE = "https://wycento.app";
 const UPDATED = new Date("2026-11-24");
 
 const CHANGED = new Date("2026-12-23");
-const CHANGED_PATHS = ["/ile-kosztuje-remont-mieszkania", "/ile-kosztuje-wykonczenie-mieszkania", "/cennik-uslug-remontowych", "/regulamin", "/prywatnosc", "/en", "/en/terms", "/en/privacy"];
+const CHANGED_PATHS = ["/dla-ekip", "/ile-kosztuje-remont-mieszkania", "/ile-kosztuje-wykonczenie-mieszkania", "/cennik-uslug-remontowych", "/regulamin", "/prywatnosc", "/en", "/en/terms", "/en/privacy"];
 
 const PATHS = [
   "",
   "/kalkulator-remontu",
+  "/dla-ekip",
   "/ile-kosztuje-remont-lazienki",
   "/ile-kosztuje-remont-kuchni",
   "/wycena-remontu-pokoju",

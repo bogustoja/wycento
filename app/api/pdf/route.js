@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getRequestClient } from '../../lib/supabase-request'
 import { buildQuotePdf } from '../../lib/quotePdf'
+import { FIRMA_COOKIE, parseFirma } from '../../lib/firma'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -28,7 +29,7 @@ export async function GET(request) {
 
   let pdf
   try {
-    pdf = await buildQuotePdf(quote)
+    pdf = await buildQuotePdf(quote, parseFirma(request.cookies.get(FIRMA_COOKIE)?.value))
   } catch (err) {
     console.error('[api/pdf] build failed:', err)
     return NextResponse.json({ error: 'Nie udało się wygenerować PDF' }, { status: 500 })

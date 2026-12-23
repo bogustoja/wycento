@@ -2,6 +2,7 @@
 
 import Brand from '../components/Brand'
 import Spotlight from '../components/Spotlight'
+import FirmaForm from '../components/FirmaForm'
 import QuoteDetails from '../components/QuoteDetails'
 import { widelki } from '../lib/kwota'
 
@@ -61,6 +62,20 @@ function Dashboard() {
     getData()
   }, [])
 
+  // Po płatności plan zmienia webhook Stripe, zwykle po kilku sekundach. Czekamy na niego do ok. 40 s.
+  const [waitedOut, setWaitedOut] = useState(false)
+  useEffect(() => {
+    if (!showProBanner || !user || plan === 'pro') return
+    let tries = 0
+    const timer = setInterval(async () => {
+      tries += 1
+      const { data } = await supabase.from('profiles').select('credits, plan').eq('user_id', user.id).single()
+      if (data?.plan === 'pro') { setCredits(data.credits); setPlan('pro') }
+      else if (tries >= 20) { clearInterval(timer); setWaitedOut(true) }
+    }, 2000)
+    return () => clearInterval(timer)
+  }, [showProBanner, user, plan])
+
   async function handleLogout() {
     await supabase.auth.signOut()
     router.push('/login')
@@ -99,8 +114,12 @@ function Dashboard() {
           <div className="bg-green-500/10 border border-green-400/30 rounded-2xl px-6 py-4 mb-6 flex items-center justify-between">
             <div className="flex items-center gap-3">
                             <div>
-                <div className="font-semibold text-green-400 text-sm">Witaj w planie Pro!</div>
-                <div className="text-xs text-green-400 mt-0.5">Masz teraz nielimitowane wyceny i dostęp do PDF.</div>
+                <div className="font-semibold text-green-400 text-sm">{plan === 'pro' ? 'Witaj w planie Pro!' : 'Dziękujemy za płatność!'}</div>
+                <div className="text-xs text-green-400 mt-0.5">{plan === 'pro'
+                    ? 'Masz teraz nielimitowane wyceny i dostęp do PDF.'
+                    : waitedOut
+                      ? 'Plan Pro jeszcze się nie włączył. Odśwież stronę za kilka minut.'
+                      : 'Włączamy plan Pro, to potrwa kilka sekund…'}</div>
               </div>
             </div>
             <button onClick={() => setShowProBanner(false)} className="text-green-400 hover:text-green-400 transition text-lg leading-none">×</button>
@@ -223,6 +242,8 @@ function Dashboard() {
             </div>
           </div></div>
         )}
+
+        {!loading && plan === 'pro' && <FirmaForm />}
 
         {/* HISTORIA */}
         <div className="bg-surface border border-line rounded-3xl overflow-hidden">

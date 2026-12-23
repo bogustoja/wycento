@@ -2,6 +2,7 @@ import PDFDocument from 'pdfkit'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { widelki } from './kwota'
+import { zKorekta } from './firma'
 
 // Prawdziwy plik PDF generowany na serwerze (zamiast window.print, które na iOS jest zawodne).
 // DejaVu Sans: jedna czcionka z pełnym zestawem polskich znaków oraz ⚠ i ✓.
@@ -11,14 +12,15 @@ const MUTED = '#78716C'
 const LABEL = '#A8A29E'
 const LINE = '#E7E0D8'
 
-export function buildQuotePdf(quote) {
-  const w = quote.wynik ?? {}
+// firma (Pro): nazwa i kontakt wykonawcy zamiast logo WyceńTo oraz procentowa korekta cen.
+export function buildQuotePdf(quote, firma = null) {
+  const w = zKorekta(quote.wynik ?? {}, firma?.korekta)
   const t = (pl, en) => (w.rynek === 'uk' ? en : pl)
   const dir = join(process.cwd(), 'assets/fonts')
   const regular = readFileSync(join(dir, 'DejaVuSans.ttf'))
   const bold = readFileSync(join(dir, 'DejaVuSans-Bold.ttf'))
 
-  const doc = new PDFDocument({ size: 'A4', margin: 42, info: { Title: `${t('Wycena', 'Estimate')} — ${quote.pomieszczenie} — ${quote.miasto}`, Author: 'WyceńTo' } })
+  const doc = new PDFDocument({ size: 'A4', margin: 42, info: { Title: `${t('Wycena', 'Estimate')} — ${quote.pomieszczenie} — ${quote.miasto}`, Author: firma?.nazwa || 'WyceńTo' } })
   doc.registerFont('R', regular)
   doc.registerFont('B', bold)
 
@@ -35,11 +37,20 @@ export function buildQuotePdf(quote) {
 
   // Nagłówek
   const top = doc.y
-  doc.font('B').fontSize(20).fillColor(INK).text('Wyceń', L, top, { continued: true }).fillColor(ACCENT).text('To')
+  let leftBottom = top + 28
+  if (firma?.nazwa) {
+    doc.font('B').fontSize(16).fillColor(INK).text(firma.nazwa, L, top, { width: W * 0.5 })
+    if (firma.kontakt) doc.font('R').fontSize(9).fillColor(MUTED).text(firma.kontakt, L, doc.y + 2, { width: W * 0.5 })
+    leftBottom = doc.y
+  } else {
+    doc.font('B').fontSize(20).fillColor(INK).text('Wyceń', L, top, { continued: true }).fillColor(ACCENT).text('To')
+  }
+  const rightX = L + W * 0.54
+  const rightW = W * 0.46
   const date = new Date(quote.created_at ?? Date.now()).toLocaleDateString(t('pl-PL', 'en-GB'), { day: 'numeric', month: 'long', year: 'numeric' })
-  doc.font('B').fontSize(13).fillColor(INK).text(`${quote.pomieszczenie} · ${quote.miasto}`, L, top, { width: W, align: 'right' })
-  doc.font('R').fontSize(9).fillColor(MUTED).text(date, L, doc.y + 2, { width: W, align: 'right' })
-  const headerBottom = Math.max(doc.y, top + 28) + 10
+  doc.font('B').fontSize(13).fillColor(INK).text(`${quote.pomieszczenie} · ${quote.miasto}`, rightX, top, { width: rightW, align: 'right' })
+  doc.font('R').fontSize(9).fillColor(MUTED).text(date, rightX, doc.y + 2, { width: rightW, align: 'right' })
+  const headerBottom = Math.max(doc.y, leftBottom, top + 28) + 10
   doc.moveTo(L, headerBottom).lineTo(L + W, headerBottom).lineWidth(1.5).strokeColor(ACCENT).stroke()
   doc.y = headerBottom
 
@@ -86,15 +97,16 @@ export function buildQuotePdf(quote) {
     }
     return y
   }
-  const uwagi = w.uwagi ?? []
+  // „Na co uważać” jest pisane do właściciela mieszkania, więc nie trafia do raportu wysyłanego przez ekipę.
+  const uwagi = firma?.nazwa ? [] : (w.uwagi ?? [])
   const dodac = w.co_warto_dodac ?? []
-  const colW = (W - 24) / 2
+  const colW = uwagi.length ? (W - 24) / 2 : W
   const estimate = (arr) => arr.reduce((s, t) => s + doc.font('R').fontSize(9.5).heightOfString(String(t), { width: colW - 18 }) + 6, 18)
   doc.moveDown(1.2)
   ensure(Math.max(estimate(uwagi), estimate(dodac)))
   const cy = doc.y
-  const y1 = col(t('Na co uważać', 'Watch out for'), uwagi, '⚠', '#D97706', L, colW, cy)
-  const y2 = col(t('Warto dodać przy okazji', 'Worth adding now'), dodac, '✓', '#16A34A', L + colW + 24, colW, cy)
+  const y1 = uwagi.length ? col(t('Na co uważać', 'Watch out for'), uwagi, '⚠', '#D97706', L, colW, cy) : cy
+  const y2 = !dodac.length ? cy : col(t('Warto dodać przy okazji', 'Worth adding now'), dodac, '✓', '#16A34A', uwagi.length ? L + colW + 24 : L, colW, cy)
   doc.y = Math.max(y1, y2)
 
   // Czas realizacji
