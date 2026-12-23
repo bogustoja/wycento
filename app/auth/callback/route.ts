@@ -5,6 +5,8 @@ import { NextRequest, NextResponse } from 'next/server'
 export async function GET(request: NextRequest) {
   const requestUrl = new URL(request.url)
   const code = requestUrl.searchParams.get('code')
+  // Język z ciasteczka ustawianego na /en/login.
+  const en = (await cookies()).get('wt_lang')?.value === 'en'
 
   if (code) {
     const cookieStore = await cookies()
@@ -24,6 +26,8 @@ export async function GET(request: NextRequest) {
     )
     const { error } = await supabase.auth.exchangeCodeForSession(code)
 
+    if (en) return NextResponse.redirect(new URL(error ? '/en/login' : '/en/estimate', request.url))
+
     // Nowy użytkownik (zero wycen) trafia od razu do formularza, a nie na pusty panel.
     if (!error) {
       const { count, error: countError } = await supabase
@@ -35,5 +39,5 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  return NextResponse.redirect(new URL('/dashboard', request.url))
+  return NextResponse.redirect(new URL(en ? '/en/login' : '/dashboard', request.url))
 }

@@ -1,5 +1,8 @@
+import { widelki } from '../lib/kwota'
+
 // Pełna treść zapisanej wyceny (panel → historia).
 export default function QuoteDetails({ wynik }) {
+  const uk = wynik.rynek === 'uk'
   const list = (title, rows) => rows?.length > 0 && (
     <div>
       <div className="mb-2 text-xs font-semibold uppercase tracking-widest text-muted">{title}</div>
@@ -16,15 +19,15 @@ export default function QuoteDetails({ wynik }) {
           <li key={i} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
             <span className="text-ink-2">{item.name}</span>
             <span className="whitespace-nowrap font-semibold tabular-nums text-ink">
-              {item.min?.toLocaleString('pl-PL')} – {item.max?.toLocaleString('pl-PL')} zł
+              {widelki(wynik, item.min, item.max)}
             </span>
           </li>
         ))}
       </ul>
-      {wynik.czas_realizacji && <p className="text-sm text-ink-2">Czas realizacji: <strong className="text-ink">{wynik.czas_realizacji}</strong></p>}
+      {wynik.czas_realizacji && <p className="text-sm text-ink-2">{uk ? 'Duration' : 'Czas realizacji'}: <strong className="text-ink">{wynik.czas_realizacji}</strong></p>}
       <div className="grid gap-5 sm:grid-cols-2">
-        {list('Na co uważać', wynik.uwagi)}
-        {list('Warto dodać przy okazji', wynik.co_warto_dodac)}
+        {list(uk ? 'Watch out for' : 'Na co uważać', wynik.uwagi)}
+        {list(uk ? 'Worth adding now' : 'Warto dodać przy okazji', wynik.co_warto_dodac)}
       </div>
     </div>
   )

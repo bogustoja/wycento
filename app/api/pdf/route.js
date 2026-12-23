@@ -34,6 +34,7 @@ export async function GET(request) {
     return NextResponse.json({ error: 'Nie udało się wygenerować PDF' }, { status: 500 })
   }
 
+  const uk = quote.wynik?.rynek === 'uk'
   const slug = `${quote.pomieszczenie}-${quote.miasto}`
     .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/gi, 'l')
     .replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase()
@@ -41,7 +42,7 @@ export async function GET(request) {
   return new Response(pdf, {
     headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': `inline; filename="wycena-${slug || 'remont'}.pdf"`,
+      'Content-Disposition': `inline; filename="${uk ? 'estimate' : 'wycena'}-${slug || 'remont'}.pdf"`,
       'Cache-Control': 'private, no-store',
     },
   })

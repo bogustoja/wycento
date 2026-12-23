@@ -2,6 +2,8 @@
 // Tylko po stronie serwera: zawiera prompt i klucz API. Nie importować w komponentach klienckich.
 import Anthropic from '@anthropic-ai/sdk'
 import { createClient as createAdminClient } from '@supabase/supabase-js'
+import { UK_SYSTEM_PROMPT, ukUserPrompt } from './ukPrompt'
+import { UK_ROOMS } from './ukRates'
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
 
@@ -113,28 +115,57 @@ Typ pomieszczenia: ${pomieszczenie}${opis ? `\nZakres prac wskazany przez klient
 Wyceń remont i zapisz wynik narzędziem zapisz_wycene.`
 }
 
-function normalizeWynik(raw) {
+// Wersja narzędzia dla UK: te same pola (zapis i PDF są wspólne), opisy po angielsku.
+const UK_TOOL = {
+  ...WYCENA_TOOL,
+  description: 'Saves the renovation estimate. All text in British English, prices in GBP.',
+  input_schema: {
+    ...WYCENA_TOOL.input_schema,
+    properties: {
+      nie_pomieszczenie: { type: 'boolean', description: 'true if the photo does not show a room to renovate' },
+      summary: { type: 'string', description: '2–3 sentences: what the photo shows, condition, assumed scope' },
+      items: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            name: { type: 'string' },
+            min: { type: 'number', description: 'GBP' },
+            max: { type: 'number', description: 'GBP' },
+          },
+          required: ['name', 'min', 'max'],
+        },
+      },
+      czas_realizacji: { type: 'string', description: 'Duration, e.g. 2–3 weeks' },
+      uwagi: { type: 'array', items: { type: 'string' }, description: 'Things to watch out for' },
+      co_warto_dodac: { type: 'array', items: { type: 'string' }, description: 'Worth adding while the work is under way' },
+    },
+  },
+}
+
+function normalizeWynik(raw, uk = false) {
   const items = Array.isArray(raw.items)
     ? raw.items
         .filter(i => i && i.name && Number.isFinite(Number(i.min)) && Number.isFinite(Number(i.max)))
         .map(i => {
           const a = Math.round(Number(i.min))
           const b = Math.round(Number(i.max))
-          return { name: String(i.name), min: Math.min(a, b), max: Math.max(a, b), jednostka: 'zł' }
+          return { name: String(i.name), min: Math.min(a, b), max: Math.max(a, b), jednostka: uk ? '£' : 'zł' }
         })
     : []
 
   if (items.length === 0) throw new Error('AI nie zwróciło pozycji wyceny')
 
   return {
+    ...(uk ? { rynek: 'uk' } : {}),
     summary: String(raw.summary || ''),
     items,
     total_min: items.reduce((s, i) => s + i.min, 0),
     total_max: items.reduce((s, i) => s + i.max, 0),
-    czas_realizacji: String(raw.czas_realizacji || 'do ustalenia z wykonawcą'),
+    czas_realizacji: String(raw.czas_realizacji || (uk ? 'to be agreed with the contractor' : 'do ustalenia z wykonawcą')),
     // Model czasem i tak pisze o mnożnikach — to wewnętrzna kuchnia, klient tego nie widzi.
     uwagi: Array.isArray(raw.uwagi)
-      ? raw.uwagi.map(String).filter(u => !/mno[żz]nik|stawk\w* bazow|stawki robocizny (podniesion|obni[żz]on)/i.test(u))
+      ? raw.uwagi.map(String).filter(u => !/mno[żz]nik|stawk\w* bazow|stawki robocizny (podniesion|obni[żz]on)|multiplier|base rate/i.test(u))
       : [],
     co_warto_dodac: Array.isArray(raw.co_warto_dodac) ? raw.co_warto_dodac.map(String) : [],
   }
@@ -143,33 +174,37 @@ function normalizeWynik(raw) {
 // input: { miasto, pomieszczenie, opis, image } — image jako data URL (data:image/jpeg;base64,...)
 // supabase musi działać w imieniu usera (RLS + auth.uid() w use_credit).
 export async function runWycena(supabase, user, input) {
-  if (!user) return { error: 'Musisz być zalogowany' }
+  const uk = input?.rynek === 'uk'
+  const t = (pl, en) => (uk ? en : pl)
+  if (!user) return { error: t('Musisz być zalogowany', 'Please log in first') }
 
   // --- Walidacja wejścia ---
   const miasto = String(input?.miasto || '').trim().slice(0, 80)
   const pomieszczenieRaw = String(input?.pomieszczenie || '').trim()
-  const pomieszczenie = POMIESZCZENIA.includes(pomieszczenieRaw) ? pomieszczenieRaw : 'Pokój'
+  const pomieszczenie = uk
+    ? (UK_ROOMS.includes(pomieszczenieRaw) ? pomieszczenieRaw : 'Living room')
+    : POMIESZCZENIA.includes(pomieszczenieRaw) ? pomieszczenieRaw : 'Pokój'
   const opis = String(input?.opis || '').trim().slice(0, 500)
   const imageData = String(input?.image || '')
 
-  if (!miasto) return { error: 'Podaj miasto' }
-  if (!imageData.startsWith('data:image/')) return { error: 'Dodaj zdjęcie pomieszczenia' }
+  if (!miasto) return { error: t('Podaj miasto', 'Enter your town or city') }
+  if (!imageData.startsWith('data:image/')) return { error: t('Dodaj zdjęcie pomieszczenia', 'Add a photo of the room') }
 
   const mediaType = imageData.slice(5, imageData.indexOf(';'))
   const base64 = imageData.split(',')[1] || ''
 
   if (!MEDIA_TYPES.includes(mediaType)) {
-    return { error: 'Nieobsługiwany format zdjęcia. Użyj JPG lub PNG.' }
+    return { error: t('Nieobsługiwany format zdjęcia. Użyj JPG lub PNG.', 'This photo format is not supported. Use JPG or PNG.') }
   }
   if (!base64 || base64.length > MAX_BASE64_LENGTH) {
-    return { error: 'Zdjęcie jest za duże. Spróbuj inne zdjęcie.' }
+    return { error: t('Zdjęcie jest za duże. Spróbuj inne zdjęcie.', 'The photo is too large. Try another one.') }
   }
 
   // --- Kredyt: pobierany atomowo w bazie, zwracany jeśli wycena padnie ---
   const { data: allowed, error: creditError } = await supabase.rpc('use_credit')
   if (creditError) {
     console.error('[wycena] use_credit failed:', creditError)
-    return { error: 'Nie udało się sprawdzić konta. Spróbuj za chwilę.' }
+    return { error: t('Nie udało się sprawdzić konta. Spróbuj za chwilę.', 'We could not check your account. Try again shortly.') }
   }
   if (!allowed) return { error: 'BRAK_KREDYTOW' }
 
@@ -179,14 +214,14 @@ export async function runWycena(supabase, user, input) {
       model: 'claude-sonnet-4-6',
       max_tokens: 4000,
       temperature: 0.2,
-      system: SYSTEM_PROMPT,
-      tools: [WYCENA_TOOL],
+      system: uk ? UK_SYSTEM_PROMPT : SYSTEM_PROMPT,
+      tools: [uk ? UK_TOOL : WYCENA_TOOL],
       tool_choice: { type: 'tool', name: 'zapisz_wycene' },
       messages: [{
         role: 'user',
         content: [
           { type: 'image', source: { type: 'base64', media_type: mediaType, data: base64 } },
-          { type: 'text', text: buildUserPrompt(miasto, pomieszczenie, opis) },
+          { type: 'text', text: (uk ? ukUserPrompt : buildUserPrompt)(miasto, pomieszczenie, opis) },
         ],
       }],
     })
@@ -197,14 +232,14 @@ export async function runWycena(supabase, user, input) {
 
     if (raw.nie_pomieszczenie === true) {
       await refund(user.id)
-      return { error: 'Na zdjęciu nie widać pomieszczenia do remontu. Zrób zdjęcie całego pokoju.' }
+      return { error: t('Na zdjęciu nie widać pomieszczenia do remontu. Zrób zdjęcie całego pokoju.', 'We could not see a room to renovate. Take a photo of the whole room.') }
     }
 
-    wynik = normalizeWynik(raw)
+    wynik = normalizeWynik(raw, uk)
   } catch (err) {
     console.error('[wycena] AI error:', err)
     await refund(user.id)
-    return { error: 'Błąd podczas wyceny. Kredyt został zwrócony — spróbuj ponownie.' }
+    return { error: t('Błąd podczas wyceny. Kredyt został zwrócony — spróbuj ponownie.', 'Something went wrong. Your free estimate was not used, so please try again.') }
   }
 
   // --- Zapis do historii (wycena już jest, więc błąd zapisu nie blokuje wyniku) ---

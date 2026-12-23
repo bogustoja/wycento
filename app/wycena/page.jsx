@@ -7,6 +7,7 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { wyceńRemont } from '../actions/wycena'
 import { createClient } from '../lib/supabase'
+import { compressImage } from '../lib/compressImage'
 
 // Wycena trwa zwykle 23–30 s (pomiar 7.11.2026) (Claude analizuje zdjęcie i składa kosztorys).
 // Pasek rośnie asymptotycznie do 95% i dobija do 100% dopiero po odpowiedzi.
@@ -68,30 +69,6 @@ export default function WycenaPage() {
     })
   }, [])
   const router = useRouter()
-
-  // Zdjęcia z telefonu mają 3–8 MB. Zmniejszamy do max 1600 px i JPEG ~80%,
-  // bo limit Server Action to 1 MB, a Claude przyjmuje max 5 MB na obraz.
-  function compressImage(file) {
-    return new Promise((resolve, reject) => {
-      const url = URL.createObjectURL(file)
-      const img = new Image()
-      img.onload = () => {
-        const MAX = 1600
-        const scale = Math.min(1, MAX / Math.max(img.width, img.height))
-        const canvas = document.createElement('canvas')
-        canvas.width = Math.round(img.width * scale)
-        canvas.height = Math.round(img.height * scale)
-        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height)
-        URL.revokeObjectURL(url)
-        resolve(canvas.toDataURL('image/jpeg', 0.8))
-      }
-      img.onerror = () => {
-        URL.revokeObjectURL(url)
-        reject(new Error('decode'))
-      }
-      img.src = url
-    })
-  }
 
   async function handleImage(e) {
     const file = e.target.files[0]

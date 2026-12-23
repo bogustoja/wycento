@@ -25,7 +25,7 @@ export async function proxy(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser()
 
-  const protectedPaths = ['/dashboard', '/wycena']
+  const protectedPaths = ['/dashboard', '/wycena', '/en/estimate']
   // Dokładne dopasowanie albo podścieżka. Samo startsWith('/wycena') łapało też
   // publiczne landingi /wycena-remontu-* i przekierowywało je (i Google) na /login.
   const { pathname } = request.nextUrl
@@ -33,13 +33,27 @@ export async function proxy(request: NextRequest) {
 
   if (!user && isProtected) {
     const url = request.nextUrl.clone()
-    url.pathname = '/login'
+    url.pathname = pathname.startsWith('/en/') ? '/en/login' : '/login'
     return NextResponse.redirect(url)
   }
 
   if (user && request.nextUrl.pathname === '/login') {
     const url = request.nextUrl.clone()
     url.pathname = '/dashboard'
+    return NextResponse.redirect(url)
+  }
+
+  if (user && pathname === '/en/login') {
+    const url = request.nextUrl.clone()
+    url.pathname = '/en/estimate'
+    url.search = ''
+    return NextResponse.redirect(url)
+  }
+
+  // Link z maila potwierdzającego wraca na stronę główną z ?code. Dla wersji angielskiej kończymy logowanie.
+  if (pathname === '/' && request.nextUrl.searchParams.has('code') && request.cookies.get('wt_lang')?.value === 'en') {
+    const url = request.nextUrl.clone()
+    url.pathname = '/auth/callback'
     return NextResponse.redirect(url)
   }
 

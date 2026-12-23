@@ -3,6 +3,7 @@
 import Brand from '../components/Brand'
 import Spotlight from '../components/Spotlight'
 import QuoteDetails from '../components/QuoteDetails'
+import { widelki } from '../lib/kwota'
 
 import { useEffect, useState, Suspense } from 'react'
 import { createClient } from '../lib/supabase'
@@ -268,7 +269,7 @@ function Dashboard() {
                     </div>
                     <div className="text-right">
                       <div className="whitespace-nowrap font-bold tabular-nums text-ink text-sm">
-                        {q.wynik.total_min?.toLocaleString('pl-PL')} – {q.wynik.total_max?.toLocaleString('pl-PL')} zł
+                        {widelki(q.wynik, q.wynik.total_min, q.wynik.total_max)}
                       </div>
                       <div className="mt-0.5 text-xs text-accent-2">
                         <span className="group-open:hidden">Pokaż szczegóły</span>

@@ -9,6 +9,11 @@ export async function POST(request) {
     if (!PAYMENTS_ENABLED) {
       return NextResponse.json({ error: 'Płatności ruszą wkrótce. Na razie korzystasz z planu darmowego.' }, { status: 503 })
     }
+    // UK: sprzedaż usług cyfrowych konsumentom wymaga brytyjskiego VAT od pierwszej sprzedaży (gov.uk).
+    // Dopóki sprzedawca nie jest tam zarejestrowany, nie przyjmujemy płatności z Wielkiej Brytanii.
+    if (request.headers.get('x-vercel-ip-country') === 'GB') {
+      return NextResponse.json({ error: 'The paid plan is not available in the UK yet. / Plan Pro nie jest jeszcze dostępny w Wielkiej Brytanii.' }, { status: 403 })
+    }
     if (!process.env.STRIPE_SECRET_KEY || !process.env.STRIPE_PRICE_ID) {
       console.error('[stripe/checkout] brak STRIPE_SECRET_KEY lub STRIPE_PRICE_ID')
       return NextResponse.json({ error: 'Płatności są chwilowo niedostępne. Spróbuj za kilka minut.' }, { status: 503 })

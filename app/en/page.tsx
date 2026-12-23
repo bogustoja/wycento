@@ -1,5 +1,6 @@
 import LogoIcon from '../components/LogoIcon'
 import { CONTACT_EMAIL } from '../lib/site'
+import { UK_RATES, UK_TOTALS, gbp } from '../lib/ukRates'
 
 export default function HomeEN() {
   return (
@@ -15,12 +16,12 @@ export default function HomeEN() {
           </a>
           <div className="hidden md:flex items-center gap-8">
             <a href="#how-it-works" className="text-sm text-muted hover:text-ink transition-colors">How it works</a>
-            <a href="#pricing" className="text-sm text-muted hover:text-ink transition-colors">Pricing</a>
+            <a href="#prices" className="text-sm text-muted hover:text-ink transition-colors">UK prices</a>
             <a href="/" className="text-sm text-muted hover:text-ink transition-colors">🇵🇱 Polski</a>
           </div>
           <div className="flex items-center gap-4">
-            <a href="/login" className="hidden sm:inline text-sm text-muted hover:text-ink font-medium">Log in</a>
-            <a href="/login?nowe=1" className="bg-accent text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-accent-hover transition-all shadow-sm whitespace-nowrap">
+            <a href="/en/login" className="hidden sm:inline text-sm text-muted hover:text-ink font-medium">Log in</a>
+            <a href="/en/login?nowe=1" className="bg-accent text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-accent-hover transition-all shadow-sm whitespace-nowrap">
               Try for free
             </a>
           </div>
@@ -35,7 +36,7 @@ export default function HomeEN() {
         <div className="relative max-w-6xl mx-auto px-6 pt-20 pb-16">
           <div className="inline-flex items-center gap-2 bg-surface border border-line rounded-full px-4 py-1.5 mb-10 shadow-sm">
             <span className="w-2 h-2 rounded-full bg-green-400"></span>
-            <span className="text-xs font-semibold text-muted">For renovations in Poland · prices in PLN</span>
+            <span className="text-xs font-semibold text-muted">UK renovation prices 2026</span>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -45,7 +46,7 @@ export default function HomeEN() {
                 <span className="text-accent-2 italic">really cost?</span>
               </h1>
               <p className="text-lg text-muted leading-relaxed mb-10 max-w-lg">
-                Renovating a flat in Poland? Upload a photo and enter the city. You get a min–max estimate in złoty, based on typical Polish labour rates, before you call a contractor. The app and the estimate itself are currently in Polish.
+                Upload a photo of your room and enter your town. You get a min–max estimate in pounds, based on typical UK price guides and adjusted for your region, before you call a contractor.
               </p>
               <div className="flex items-center gap-6">
                 <div><div className="font-serif text-2xl font-bold">30s</div><div className="text-xs text-muted">estimate time</div></div>
@@ -57,12 +58,12 @@ export default function HomeEN() {
             </div>
 
             <a
-              href="/login?nowe=1"
+              href="/en/login?nowe=1"
               className="group block bg-surface border border-line rounded-2xl p-7 shadow-xl shadow-black/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-2"
             >
               <div aria-hidden="true">
               <div className="flex gap-3 mb-5">
-                <div className="flex-1 bg-bg border border-line rounded-xl px-4 py-3 text-sm text-muted">City (e.g. Warsaw)</div>
+                <div className="flex-1 bg-bg border border-line rounded-xl px-4 py-3 text-sm text-muted">City (e.g. Leeds)</div>
                 <div className="bg-bg border border-line rounded-xl px-3 py-3 text-sm text-ink-2">Bathroom ▾</div>
               </div>
               <div className="border-2 border-dashed border-line rounded-xl p-8 text-center group-hover:border-accent-2 group-hover:bg-surface-2 transition-all mb-5">
@@ -95,8 +96,8 @@ export default function HomeEN() {
           <div className="grid md:grid-cols-3 gap-6">
             {[
               { n: '01', icon: '📸', title: 'Take a photo', desc: 'Photograph the room you want to renovate. The more visible, the better the estimate.' },
-              { n: '02', icon: '📍', title: 'Enter your location', desc: 'Type the city in Poland. Labour in Warsaw costs about 20–35% more than in smaller towns, and we account for that.' },
-              { n: '03', icon: '📋', title: 'Get your estimate', desc: 'A cost breakdown in Polish: labour, materials and extras such as debris removal.' },
+              { n: '02', icon: '📍', title: 'Enter your location', desc: 'Type your town or city. Labour in London usually costs about 20–30% more than the UK average, and we account for that.' },
+              { n: '03', icon: '📋', title: 'Get your estimate', desc: 'A cost breakdown: labour, materials and extras such as waste removal.' },
             ].map((s) => (
               <div key={s.n} className="bg-bg border border-line rounded-2xl p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                 <div className="flex items-center justify-between mb-6">
@@ -111,43 +112,37 @@ export default function HomeEN() {
         </div>
       </section>
 
+      {/* RATES */}
+      <section id="prices" className="py-24">
+        <div className="mx-auto max-w-4xl px-6">
+          <h2 className="mb-3 text-center font-serif text-4xl font-bold">Typical UK renovation prices, 2026</h2>
+          <p className="mx-auto mb-10 max-w-2xl text-center text-sm text-muted">Guide prices outside London, compiled in December 2026 from public UK price guides including Checkatrade, MyBuilder and MyJobQuote. Your quotes may differ.</p>
+          <div className="mb-10 grid gap-4 md:grid-cols-3">
+            {UK_TOTALS.map((t) => (
+              <div key={t.room} className="rounded-2xl border border-line bg-surface p-6">
+                <div className="mb-2 text-sm font-semibold text-ink-2">{t.room}</div>
+                <div className="mb-1 text-2xl font-bold">{gbp(t.min)} – {gbp(t.max)}</div>
+                <div className="text-xs text-muted">{t.note}</div>
+              </div>
+            ))}
+          </div>
+          <div className="divide-y divide-line rounded-2xl border border-line bg-surface">
+            {UK_RATES.map((r) => (
+              <div key={r.name} className="flex items-center justify-between gap-4 px-6 py-3.5 text-sm">
+                <span className="text-ink-2">{r.name} <span className="block text-xs text-muted">{r.inc}</span></span>
+                <span className="whitespace-nowrap font-semibold tabular-nums">{gbp(r.min)} – {gbp(r.max)}{r.unit}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* PRICING */}
-      <section id="pricing" className="py-24">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <p className="text-xs font-semibold text-accent-2 uppercase tracking-widest mb-3">Pricing</p>
-            <h2 className="font-serif text-4xl font-bold">Simple pricing, no surprises</h2>
-          </div>
-          <div className="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
-            <div className="bg-surface border border-line rounded-2xl p-8">
-              <div className="text-xs font-semibold text-muted uppercase tracking-widest mb-4">Free</div>
-              <div className="flex items-end gap-1 mb-7"><span className="font-serif text-5xl font-bold">0 zł</span></div>
-              <ul className="space-y-3 mb-8">
-                {[{ t: '3 free estimates', ok: true }, { t: 'On-screen view', ok: true }, { t: 'Estimate history', ok: true }, { t: 'PDF report', ok: false }].map(i => (
-                  <li key={i.t} className={`flex items-center gap-3 text-sm ${i.ok ? 'text-ink-2' : 'text-muted line-through'}`}>
-                    <span className={`flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${i.ok ? 'bg-green-500/15 text-green-400' : 'bg-surface-2 text-muted'}`}>{i.ok ? '✓' : '—'}</span>
-                    {i.t}
-                  </li>
-                ))}
-              </ul>
-              <a href="/login?nowe=1" className="block text-center w-full border border-line rounded-xl py-3 text-sm font-semibold hover:bg-bg transition">Start for free</a>
-            </div>
-            <div className="bg-surface rounded-2xl p-8 relative">
-                            <div className="text-xs font-semibold text-ink-2 uppercase tracking-widest mb-4">Pro</div>
-              <div className="flex items-end gap-1 mb-7"><span className="font-serif text-5xl font-bold text-white">39 zł</span><span className="text-muted pb-1">/month</span></div>
-              <ul className="space-y-3 mb-8">
-                {['Unlimited estimates', 'On-screen view', 'Estimate history', 'PDF report download', 'Priority support'].map(i => (
-                  <li key={i} className="flex items-center gap-3 text-sm text-ink-2">
-                    <span className="flex-shrink-0 w-5 h-5 rounded-full bg-accent-2/15 border border-accent-2/40 flex items-center justify-center text-xs font-bold text-accent-2">✓</span>
-                    {i}
-                  </li>
-                ))}
-              </ul>
-              <a href="/login?nowe=1" className="block text-center w-full bg-accent text-white rounded-xl py-3 text-sm font-semibold hover:bg-accent-hover transition shadow-lg shadow-accent/30">
-                Start — first 3 estimates free
-              </a>
-            </div>
-          </div>
+      <section id="pricing" className="border-t border-line py-24">
+        <div className="mx-auto max-w-xl px-6 text-center">
+          <h2 className="mb-4 font-serif text-4xl font-bold">3 free estimates</h2>
+          <p className="mb-8 text-ink-2">No card needed. A paid plan is not available in the UK yet.</p>
+          <a href="/en/login?nowe=1" className="inline-block rounded-xl bg-accent px-8 py-4 font-semibold text-white transition hover:bg-accent-hover hover:text-white">Start for free</a>
         </div>
       </section>
 
@@ -161,8 +156,8 @@ export default function HomeEN() {
             <span className="text-muted text-sm ml-2">· Made in Poland 🇵🇱</span>
           </div>
           <div className="flex gap-6 text-sm text-muted">
-            <a href="/regulamin" className="hover:text-ink">Terms</a>
-            <a href="/prywatnosc" className="hover:text-ink">Privacy</a>
+            <a href="/en/terms" className="hover:text-ink">Terms</a>
+            <a href="/en/privacy" className="hover:text-ink">Privacy</a>
             <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-ink">Contact</a>
             <a href="/" className="hover:text-ink">🇵🇱 Polski</a>
           </div>
