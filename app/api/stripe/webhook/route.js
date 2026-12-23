@@ -14,7 +14,9 @@ function createAdminClient() {
 // past_due = płatność się nie udała, Stripe jeszcze ponawia próby — nie zabieramy Pro od razu.
 const ACTIVE = new Set(['active', 'trialing', 'past_due'])
 
-async function setPlan(supabase, { userId, customerId, subscriptionId, plan }) {
+// onlySubscriptionId: odbieramy Pro tylko wtedy, gdy profil wskazuje właśnie tę subskrypcję,
+// żeby spóźnione zdarzenie o starej subskrypcji nie skasowało nowo opłaconej.
+async function setPlan(supabase, { userId, customerId, subscriptionId, plan, onlySubscriptionId }) {
   const fields = { plan }
   if (customerId) fields.stripe_customer_id = customerId
   if (subscriptionId !== undefined) fields.stripe_subscription_id = subscriptionId
@@ -24,6 +26,8 @@ async function setPlan(supabase, { userId, customerId, subscriptionId, plan }) {
   if (userId) query = query.eq('user_id', userId)
   else if (customerId) query = query.eq('stripe_customer_id', customerId)
   else return { error: new Error('Brak user_id i customer_id w zdarzeniu') }
+
+  if (onlySubscriptionId) query = query.eq('stripe_subscription_id', onlySubscriptionId)
 
   const { data, error } = await query.select('user_id')
   if (error) return { error }
@@ -69,13 +73,18 @@ export async function POST(request) {
     case 'customer.subscription.created':
     case 'customer.subscription.updated': {
       const sub = event.data.object
+      // 'incomplete' = pierwsza płatność jeszcze trwa. Stripe nie gwarantuje kolejności zdarzeń,
+      // więc nie ruszamy planu (inaczej mogłoby cofnąć Pro przyznane przez checkout.session.completed).
+      if (sub.status === 'incomplete') break
       const active = ACTIVE.has(sub.status)
       result = await setPlan(supabase, {
         userId: sub.metadata?.user_id,
         customerId: sub.customer,
         subscriptionId: active ? sub.id : null,
         plan: active ? 'pro' : 'free',
+        onlySubscriptionId: active ? undefined : sub.id,
       })
+      if (!active && result.notFound) result = { error: null }
       break
     }
 
@@ -87,8 +96,9 @@ export async function POST(request) {
         customerId: sub.customer,
         subscriptionId: null,
         plan: 'free',
+        onlySubscriptionId: sub.id,
       })
-      // Konto usunięte przez użytkownika (api/account/delete anuluje subskrypcję i kasuje profil).
+      // Nic do zmiany: nowsza subskrypcja albo konto usunięte przez użytkownika (api/account/delete anuluje subskrypcję i kasuje profil).
       // Nie ma już czego aktualizować — potwierdzamy, żeby Stripe nie ponawiał zdarzenia przez kilka dni.
       if (result.notFound) result = { error: null }
       break
