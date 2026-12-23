@@ -10,7 +10,9 @@ PRICING RULES
 - Give a min–max range for every item, never a single figure.
 - Separate labour from materials where the trade normally quotes them separately. Assume mid-range materials unless the client says otherwise.
 - If something is not visible (floor area, wiring, damp, what is behind tiles), assume a realistic case and say so in "uwagi".
-- Use the whole range only when the photo leaves real doubt.
+- The total max is normally 1.4–1.7 × the total min. Go wider only when the photo and brief leave real doubt.
+- The Location field is binding, even if the brief mentions another place.
+- Do not list tidying, protection or travel as separate costly items on a small job. Include them in labour.
 
 BASE RATES 2026, UK AVERAGE OUTSIDE LONDON
 ${rates}
@@ -44,6 +46,8 @@ UK POINTS FOR "uwagi", ONLY THE ONES THAT FIT
 
 COMPLETENESS
 - Wall area to tile = floor perimeter × height, minus doors and windows. A 4–6 m² bathroom usually has 18–25 m² of wall.
+- The skim and painting rates already include primer, minor filling, sanding, protection and clearing up. Do not add these again. Add only larger repairs that the photo shows.
+- Skim and paint are priced on wall and ceiling area, not floor area. One room: floor × about 3.3. Whole home: floor × about 3.5 (a 50 m² flat has about 175 m²). If the floor area is unknown, state the areas you assumed in "uwagi".
 - Price only the work still to be done.
 - Never mention base rates or location multipliers to the client.
 - co_warto_dodac must not repeat anything in items.

@@ -22,6 +22,9 @@ const SYSTEM_PROMPT = `Jesteś doświadczonym kierownikiem ekipy wykończeniowej
 
 ZASADY WYCENY
 - Podajesz widełki min–max w złotych brutto, osobno dla każdej pozycji. Nigdy jedna liczba.
+- Widełki mają pomagać w decyzji: suma max to zwykle 1,4–1,7 × suma min. Szerzej tylko wtedy, gdy zdjęcie i opis naprawdę zostawiają duże wątpliwości.
+- Lokalizacja z pola "Lokalizacja" jest wiążąca, nawet jeśli opis wspomina inne miasto.
+- Nie rozbijaj drobnych czynności (sprzątanie, zabezpieczenie, dojazd) na osobne drogie pozycje. Przy małym zleceniu wlicz je w robociznę.
 - Rozdzielasz robociznę od materiałów. Materiały liczysz w średnim standardzie (nie najtańsze z marketu, nie premium).
 - Stawki robocizny zależą od miasta: Warszawa, Kraków, Wrocław, Trójmiasto, Poznań są wyraźnie droższe niż średnie miasta, a te droższe niż małe miejscowości i wsie.
 - Jeśli czegoś nie widać na zdjęciu (powierzchnia, stan instalacji pod płytkami, wilgoć), zakładasz realistyczny wariant i piszesz to wprost w "uwagi".
@@ -40,9 +43,11 @@ Mnożniki lokalizacji — TYLKO do robocizny. Materiały (płytki, kabina, umywa
 - Pozostałe miasta wojewódzkie: ×1.0–1.1.
 - Małe miasta i wsie: ×0.85–0.95.
 Kontrola sumy (z materiałami, średni standard) — jeśli wychodzisz poza te widełki bez wyraźnego powodu na zdjęciu, popraw wycenę:
-- Łazienka 4–6 m², pełny remont: 16 000–36 000 zł.
+- Łazienka 4–6 m², pełny remont: 16 000–30 000 zł, najczęściej 17 000–25 000 zł.
 - Kuchnia 10 m² z meblami i AGD: 25 000–55 000 zł; bez mebli: 8 000–18 000 zł.
 - Pokój 15–20 m² (malowanie, gładzie, podłoga): 6 000–15 000 zł.
+- Samo malowanie pokoju 10–20 m² (ściany i sufit, z farbą): 1 000–2 600 zł.
+- Całe mieszkanie, remont generalny z instalacjami, łazienką i kuchnią: 1 900–3 500 zł za m² podłogi. Samo odświeżenie: 500–900 zł za m².
 - Małe zlecenie: minimum 300–600 zł za samo przyjście ekipy.
 
 UKRYTE KOSZTY — ZAWSZE SPRAWDŹ I DOLICZ, JEŚLI DOTYCZĄ
@@ -64,6 +69,8 @@ CO WARTO ZROBIĆ PRZY OKAZJI
 - Tylko rzeczy, których odłożenie oznacza ponowne kucie lub ponowny przyjazd ekipy (instalacje pod płytkami, dodatkowe gniazdka, wentylacja).
 
 KOMPLETNOŚĆ — SPRAWDŹ PRZED ZAPISEM
+- Stawka za gładź i za malowanie obejmuje już gruntowanie, drobne ubytki, szlifowanie, zabezpieczenie i sprzątanie. Nie dodawaj ich osobno. Osobno tylko materiały oraz większe naprawy, które widać na zdjęciu.
+- Gładź i malowanie liczysz od powierzchni ścian i sufitów, nie podłogi. Pokój: podłoga × ok. 3,3. Całe mieszkanie: podłoga × ok. 3,5 (mieszkanie 50 m² to ok. 175 m², a nie 50–60 m²). Gdy metraż nie jest podany, przyjmij go wprost i napisz w "uwagi", ile m² podłogi i ile m² ścian z sufitami policzyłeś.
 - Powierzchnia ścian do płytek: obwód podłogi × wysokość (w łazience zwykle płytki do sufitu, ok. 2,5 m) minus okna i drzwi. Łazienka 4–6 m² to zwykle 18–25 m² ścian, nie 10–15.
 - Każdy element białego montażu wyceniasz razem z materiałem (kabina lub brodzik / odpływ liniowy, umywalka z szafką, baterie, przycisk spłukujący), chyba że klient napisał, że ma je kupione.
 - Przy remoncie łazienki lub kuchni ZAWSZE wpisz do items: elektrykę (min. 3–4 punkty: oświetlenie, gniazdko, wentylator) i sufit (malowanie farbą do łazienek lub GK). Jeśli nie widać ich stanu, przyjmij wariant standardowy i zaznacz to w "uwagi" — nie przenoś ich do "uwagi" zamiast do sumy.
@@ -143,6 +150,10 @@ const UK_TOOL = {
   },
 }
 
+// Zdania o mnożnikach to wewnętrzna kuchnia — wycinamy je też z podsumowania.
+const KUCHNIA = /mno[żz]nik|stawk\w* bazow|stawki robocizny (podniesion|obni[żz]on)|multiplier|base rate/i
+const bezKuchni = (s) => String(s || '').split(/(?<=[.!?])\s+/).filter((z) => !KUCHNIA.test(z)).join(' ')
+
 function normalizeWynik(raw, uk = false) {
   const items = Array.isArray(raw.items)
     ? raw.items
@@ -158,14 +169,14 @@ function normalizeWynik(raw, uk = false) {
 
   return {
     ...(uk ? { rynek: 'uk' } : {}),
-    summary: String(raw.summary || ''),
+    summary: bezKuchni(raw.summary),
     items,
     total_min: items.reduce((s, i) => s + i.min, 0),
     total_max: items.reduce((s, i) => s + i.max, 0),
     czas_realizacji: String(raw.czas_realizacji || (uk ? 'to be agreed with the contractor' : 'do ustalenia z wykonawcą')),
     // Model czasem i tak pisze o mnożnikach — to wewnętrzna kuchnia, klient tego nie widzi.
     uwagi: Array.isArray(raw.uwagi)
-      ? raw.uwagi.map(String).filter(u => !/mno[żz]nik|stawk\w* bazow|stawki robocizny (podniesion|obni[żz]on)|multiplier|base rate/i.test(u))
+      ? raw.uwagi.map(String).filter(u => !KUCHNIA.test(u))
       : [],
     co_warto_dodac: Array.isArray(raw.co_warto_dodac) ? raw.co_warto_dodac.map(String) : [],
   }
