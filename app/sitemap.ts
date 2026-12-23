@@ -7,7 +7,7 @@ const BASE = "https://wycento.app";
 const UPDATED = new Date("2026-11-24");
 
 const CHANGED = new Date("2026-12-23");
-const CHANGED_PATHS = ["/ile-kosztuje-remont-mieszkania", "/ile-kosztuje-wykonczenie-mieszkania", "/cennik-uslug-remontowych", "/regulamin", "/prywatnosc"];
+const CHANGED_PATHS = ["/ile-kosztuje-remont-mieszkania", "/ile-kosztuje-wykonczenie-mieszkania", "/cennik-uslug-remontowych", "/regulamin", "/prywatnosc", "/en"];
 
 const PATHS = [
   "",

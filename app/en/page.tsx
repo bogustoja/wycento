@@ -20,7 +20,7 @@ export default function HomeEN() {
           </div>
           <div className="flex items-center gap-4">
             <a href="/login" className="hidden sm:inline text-sm text-muted hover:text-ink font-medium">Log in</a>
-            <a href="/login" className="bg-accent text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-accent-hover transition-all shadow-sm whitespace-nowrap">
+            <a href="/login?nowe=1" className="bg-accent text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-accent-hover transition-all shadow-sm whitespace-nowrap">
               Try for free
             </a>
           </div>
@@ -35,7 +35,7 @@ export default function HomeEN() {
         <div className="relative max-w-6xl mx-auto px-6 pt-20 pb-16">
           <div className="inline-flex items-center gap-2 bg-surface border border-line rounded-full px-4 py-1.5 mb-10 shadow-sm">
             <span className="w-2 h-2 rounded-full bg-green-400"></span>
-            <span className="text-xs font-semibold text-muted">🇬🇧 UK renovation prices</span>
+            <span className="text-xs font-semibold text-muted">For renovations in Poland · prices in PLN</span>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -45,7 +45,7 @@ export default function HomeEN() {
                 <span className="text-accent-2 italic">really cost?</span>
               </h1>
               <p className="text-lg text-muted leading-relaxed mb-10 max-w-lg">
-                Upload a photo of your room, enter your city. We estimate the renovation cost with real local prices — before you even call a contractor.
+                Renovating a flat in Poland? Upload a photo and enter the city. You get a min–max estimate in złoty, based on typical Polish labour rates, before you call a contractor. The app and the estimate itself are currently in Polish.
               </p>
               <div className="flex items-center gap-6">
                 <div><div className="font-serif text-2xl font-bold">30s</div><div className="text-xs text-muted">estimate time</div></div>
@@ -57,12 +57,12 @@ export default function HomeEN() {
             </div>
 
             <a
-              href="/login"
+              href="/login?nowe=1"
               className="group block bg-surface border border-line rounded-2xl p-7 shadow-xl shadow-black/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-2"
             >
               <div aria-hidden="true">
               <div className="flex gap-3 mb-5">
-                <div className="flex-1 bg-bg border border-line rounded-xl px-4 py-3 text-sm text-muted">City (e.g. London)</div>
+                <div className="flex-1 bg-bg border border-line rounded-xl px-4 py-3 text-sm text-muted">City (e.g. Warsaw)</div>
                 <div className="bg-bg border border-line rounded-xl px-3 py-3 text-sm text-ink-2">Bathroom ▾</div>
               </div>
               <div className="border-2 border-dashed border-line rounded-xl p-8 text-center group-hover:border-accent-2 group-hover:bg-surface-2 transition-all mb-5">
@@ -95,8 +95,8 @@ export default function HomeEN() {
           <div className="grid md:grid-cols-3 gap-6">
             {[
               { n: '01', icon: '📸', title: 'Take a photo', desc: 'Photograph the room you want to renovate. The more visible, the better the estimate.' },
-              { n: '02', icon: '📍', title: 'Enter your location', desc: 'Type your city. Labour rates in London are 30–50% higher than in other areas — we account for that.' },
-              { n: '03', icon: '📋', title: 'Get your estimate', desc: 'Detailed cost breakdown: labour, materials, and additional costs included.' },
+              { n: '02', icon: '📍', title: 'Enter your location', desc: 'Type the city in Poland. Labour in Warsaw costs about 20–35% more than in smaller towns, and we account for that.' },
+              { n: '03', icon: '📋', title: 'Get your estimate', desc: 'A cost breakdown in Polish: labour, materials and extras such as debris removal.' },
             ].map((s) => (
               <div key={s.n} className="bg-bg border border-line rounded-2xl p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                 <div className="flex items-center justify-between mb-6">
@@ -121,7 +121,7 @@ export default function HomeEN() {
           <div className="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
             <div className="bg-surface border border-line rounded-2xl p-8">
               <div className="text-xs font-semibold text-muted uppercase tracking-widest mb-4">Free</div>
-              <div className="flex items-end gap-1 mb-7"><span className="font-serif text-5xl font-bold">£0</span></div>
+              <div className="flex items-end gap-1 mb-7"><span className="font-serif text-5xl font-bold">0 zł</span></div>
               <ul className="space-y-3 mb-8">
                 {[{ t: '3 free estimates', ok: true }, { t: 'On-screen view', ok: true }, { t: 'Estimate history', ok: true }, { t: 'PDF report', ok: false }].map(i => (
                   <li key={i.t} className={`flex items-center gap-3 text-sm ${i.ok ? 'text-ink-2' : 'text-muted line-through'}`}>
@@ -130,11 +130,11 @@ export default function HomeEN() {
                   </li>
                 ))}
               </ul>
-              <a href="/login" className="block text-center w-full border border-line rounded-xl py-3 text-sm font-semibold hover:bg-bg transition">Start for free</a>
+              <a href="/login?nowe=1" className="block text-center w-full border border-line rounded-xl py-3 text-sm font-semibold hover:bg-bg transition">Start for free</a>
             </div>
             <div className="bg-surface rounded-2xl p-8 relative">
                             <div className="text-xs font-semibold text-ink-2 uppercase tracking-widest mb-4">Pro</div>
-              <div className="flex items-end gap-1 mb-7"><span className="font-serif text-5xl font-bold text-white">£9</span><span className="text-muted pb-1">/month</span></div>
+              <div className="flex items-end gap-1 mb-7"><span className="font-serif text-5xl font-bold text-white">39 zł</span><span className="text-muted pb-1">/month</span></div>
               <ul className="space-y-3 mb-8">
                 {['Unlimited estimates', 'On-screen view', 'Estimate history', 'PDF report download', 'Priority support'].map(i => (
                   <li key={i} className="flex items-center gap-3 text-sm text-ink-2">
@@ -143,7 +143,7 @@ export default function HomeEN() {
                   </li>
                 ))}
               </ul>
-              <a href="/login" className="block text-center w-full bg-accent text-white rounded-xl py-3 text-sm font-semibold hover:bg-accent-hover transition shadow-lg shadow-accent/30">
+              <a href="/login?nowe=1" className="block text-center w-full bg-accent text-white rounded-xl py-3 text-sm font-semibold hover:bg-accent-hover transition shadow-lg shadow-accent/30">
                 Start — first 3 estimates free
               </a>
             </div>
