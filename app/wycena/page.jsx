@@ -49,7 +49,7 @@ function PasekPostepu({ miasto }) {
 
 export default function WycenaPage() {
   const [miasto, setMiasto] = useState('')
-  const [pomieszczenie, setPomieszczenie] = useState('Łazienka')
+  const [pomieszczenie, setPomieszczenie] = useState('')
   const [opis, setOpis] = useState('')
   const [image, setImage] = useState(null)
   const [preview, setPreview] = useState(null)
@@ -293,6 +293,7 @@ export default function WycenaPage() {
                 onChange={(e) => setPomieszczenie(e.target.value)}
                 className="bg-bg border border-line-strong rounded-xl px-4 py-3 text-sm text-ink outline-none focus:border-accent-2 transition"
               >
+                <option value="" disabled>Wybierz pomieszczenie</option>
                 <option>Łazienka</option>
                 <option>Kuchnia</option>
                 <option>Pokój</option>
@@ -360,7 +361,7 @@ export default function WycenaPage() {
 
             <button
               onClick={handleSubmit}
-              disabled={loading || !miasto || !image}
+              disabled={loading || !miasto || !pomieszczenie || !image}
               className="w-full bg-accent text-white py-4 rounded-xl font-semibold text-base hover:bg-accent-hover btn-glow disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none disabled:transform-none flex items-center justify-center gap-2"
             >
               {loading ? (

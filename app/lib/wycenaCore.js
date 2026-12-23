@@ -71,6 +71,7 @@ CO WARTO ZROBIĆ PRZY OKAZJI
 KOMPLETNOŚĆ — SPRAWDŹ PRZED ZAPISEM
 - Stawka za gładź i za malowanie obejmuje już gruntowanie, drobne ubytki, szlifowanie, zabezpieczenie i sprzątanie. Nie dodawaj ich osobno. Osobno tylko materiały oraz większe naprawy, które widać na zdjęciu.
 - Gładź i malowanie liczysz od powierzchni ścian i sufitów, nie podłogi. Pokój: podłoga × ok. 3,3. Całe mieszkanie: podłoga × ok. 3,5 (mieszkanie 50 m² to ok. 175 m², a nie 50–60 m²). Gdy metraż nie jest podany, przyjmij go wprost i napisz w "uwagi", ile m² podłogi i ile m² ścian z sufitami policzyłeś.
+- Jeśli piszesz, że od powierzchni ścian odjąłeś okna lub drzwi, naprawdę je odejmij: podane m² muszą być mniejsze niż obwód × wysokość (drzwi balkonowe to ok. 4–5 m²).
 - Powierzchnia ścian do płytek: obwód podłogi × wysokość (w łazience zwykle płytki do sufitu, ok. 2,5 m) minus okna i drzwi. Łazienka 4–6 m² to zwykle 18–25 m² ścian, nie 10–15.
 - Każdy element białego montażu wyceniasz razem z materiałem (kabina lub brodzik / odpływ liniowy, umywalka z szafką, baterie, przycisk spłukujący), chyba że klient napisał, że ma je kupione.
 - Przy remoncie łazienki lub kuchni ZAWSZE wpisz do items: elektrykę (min. 3–4 punkty: oświetlenie, gniazdko, wentylator) i sufit (malowanie farbą do łazienek lub GK). Jeśli nie widać ich stanu, przyjmij wariant standardowy i zaznacz to w "uwagi" — nie przenoś ich do "uwagi" zamiast do sumy.

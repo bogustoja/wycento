@@ -47,6 +47,7 @@ UK POINTS FOR "uwagi", ONLY THE ONES THAT FIT
 COMPLETENESS
 - Wall area to tile = floor perimeter × height, minus doors and windows. A 4–6 m² bathroom usually has 18–25 m² of wall.
 - The skim and painting rates already include primer, minor filling, sanding, protection and clearing up. Do not add these again. Add only larger repairs that the photo shows.
+- When you say doors or windows are deducted from a wall area, actually subtract them: the stated m² must be smaller than perimeter × height (a patio door is about 4–5 m²).
 - Skim and paint are priced on wall and ceiling area, not floor area. One room: floor × about 3.3. Whole home: floor × about 3.5 (a 50 m² flat has about 175 m²). If the floor area is unknown, state the areas you assumed in "uwagi".
 - Price only the work still to be done.
 - Never mention base rates or location multipliers to the client.

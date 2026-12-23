@@ -50,7 +50,7 @@ function ProgressBar({ city }) {
 // Brytyjska wersja: formularz, wynik i historia na jednej stronie. Stawki: lib/ukRates.js.
 export default function EstimateEN() {
   const [city, setCity] = useState('')
-  const [room, setRoom] = useState(UK_ROOMS[0])
+  const [room, setRoom] = useState('')
   const [brief, setBrief] = useState('')
   const [image, setImage] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -170,6 +170,7 @@ export default function EstimateEN() {
                 <div>
                   <label htmlFor="room" className="mb-2 block text-sm font-medium text-ink-2">Room</label>
                   <select id="room" value={room} onChange={(e) => setRoom(e.target.value)} className={FIELD}>
+                    <option value="" disabled>Choose a room</option>
                     {UK_ROOMS.map((r) => <option key={r}>{r}</option>)}
                   </select>
                 </div>
@@ -203,7 +204,7 @@ export default function EstimateEN() {
                 <input type="file" accept="image/*" onChange={pickImage} disabled={loading} className="sr-only" aria-label="Add a photo of the room" />
               </label>
               {error && <div role="alert" className="rounded-xl border border-accent-2/40 bg-surface-2 px-4 py-3 text-sm text-accent-2">{error}</div>}
-              <button type="submit" disabled={loading || !city.trim() || !image} className="btn-glow w-full rounded-xl bg-accent py-4 font-semibold text-white hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40">
+              <button type="submit" disabled={loading || !city.trim() || !room || !image} className="btn-glow w-full rounded-xl bg-accent py-4 font-semibold text-white hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40">
                 {loading ? 'Working out the costs…' : 'Get my estimate'}
               </button>
               {loading ? <ProgressBar city={city.trim()} /> : <p role="status" className="text-center text-xs text-muted">Your photo is analysed by AI and is not saved on our servers.</p>}
