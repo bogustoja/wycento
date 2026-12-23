@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* eslint-disable @typescript-eslint/no-require-imports -- skrypt CommonJS uruchamiany przez node */
 // Uruchom: node scripts/migrate.js
 // Wymaga: DB_PASSWORD w .env.local lub jako argument
 

@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import SiteHeader from './components/SiteHeader'
 import Spotlight from './components/Spotlight'
@@ -24,9 +25,9 @@ export default function NotFound() {
             Link mógł się zmienić albo w adresie jest literówka. Jak na budowie — czasem trzeba wrócić do planu.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-10">
-            <a href="/" className="bg-accent text-white px-6 py-3 rounded-xl font-semibold hover:bg-accent-hover hover:text-white transition btn-glow">
+            <Link href="/" className="bg-accent text-white px-6 py-3 rounded-xl font-semibold hover:bg-accent-hover hover:text-white transition btn-glow">
               Strona główna
-            </a>
+            </Link>
             <a href="/login?nowe=1" className="border border-line bg-surface px-6 py-3 rounded-xl font-semibold text-ink-2 hover:bg-surface-2 transition">
               Wyceń remont ze zdjęcia
             </a>

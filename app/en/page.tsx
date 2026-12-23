@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import LogoIcon from '../components/LogoIcon'
 import { CONTACT_EMAIL } from '../lib/site'
 import { UK_RATES, UK_TOTALS, gbp } from '../lib/ukRates'
@@ -17,7 +18,7 @@ export default function HomeEN() {
           <div className="hidden md:flex items-center gap-8">
             <a href="#how-it-works" className="text-sm text-muted hover:text-ink transition-colors">How it works</a>
             <a href="#prices" className="text-sm text-muted hover:text-ink transition-colors">UK prices</a>
-            <a href="/" className="text-sm text-muted hover:text-ink transition-colors">🇵🇱 Polski</a>
+            <Link href="/" className="text-sm text-muted hover:text-ink transition-colors">🇵🇱 Polski</Link>
           </div>
           <div className="flex items-center gap-4">
             <a href="/en/login" className="hidden sm:inline text-sm text-muted hover:text-ink font-medium">Log in</a>
@@ -159,7 +160,7 @@ export default function HomeEN() {
             <a href="/en/terms" className="hover:text-ink">Terms</a>
             <a href="/en/privacy" className="hover:text-ink">Privacy</a>
             <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-ink">Contact</a>
-            <a href="/" className="hover:text-ink">🇵🇱 Polski</a>
+            <Link href="/" className="hover:text-ink">🇵🇱 Polski</Link>
           </div>
           <span className="text-sm text-muted">© 2026 WyceńTo</span>
         </div>

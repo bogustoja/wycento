@@ -13,6 +13,40 @@ import { CONTACT_EMAIL } from '../../lib/site'
 
 const FIELD = 'w-full min-w-0 rounded-xl border border-line-strong bg-bg px-4 py-3 text-sm text-ink placeholder-muted outline-none transition focus:border-accent-2 focus:ring-2 focus:ring-accent-2/20'
 
+// Same progress bar as on the Polish page: climbs towards 95% and disappears when the answer arrives.
+function ProgressBar({ city }) {
+  const [sec, setSec] = useState(0)
+  useEffect(() => {
+    const start = Date.now()
+    const t = setInterval(() => setSec((Date.now() - start) / 1000), 250)
+    return () => clearInterval(t)
+  }, [])
+
+  const percent = Math.round(Math.min(95, 95 * (1 - Math.exp(-sec / 11))))
+  const stage =
+    sec < 3 ? 'Uploading your photo…' :
+    sec < 12 ? 'Looking at the room…' :
+    sec < 20 ? `Pricing labour and materials${city ? ` for ${city}` : ''}…` :
+    sec < 60 ? 'Checking hidden costs and putting it together…' :
+    'Taking longer than usual, one moment…'
+  const left = Math.max(0, Math.round(30 - sec))
+
+  return (
+    <div role="progressbar" aria-label="Estimate progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
+      <div className="mb-2 flex justify-between gap-3 text-xs text-muted">
+        <span>{stage}</span>
+        <span className="tabular-nums">{percent}%</span>
+      </div>
+      <div className="h-2 overflow-hidden rounded-full bg-surface-2">
+        <div className="h-full rounded-full bg-accent transition-[width] duration-300 ease-out" style={{ width: `${percent}%` }} />
+      </div>
+      <p className="mt-2 text-center text-xs tabular-nums text-muted">
+        {left > 0 ? `Usually 20–40 seconds · about ${left} s left` : 'Usually 20–40 seconds · finishing…'}
+      </p>
+    </div>
+  )
+}
+
 // Brytyjska wersja: formularz, wynik i historia na jednej stronie. Stawki: lib/ukRates.js.
 export default function EstimateEN() {
   const [city, setCity] = useState('')
@@ -147,9 +181,18 @@ export default function EstimateEN() {
               <label className={`block cursor-pointer rounded-3xl border-2 border-dashed border-line-strong text-center transition focus-within:border-accent-2 hover:border-accent-2 ${image ? 'p-3' : 'p-10'}`}>
                 {image ? (
                   <>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={image} alt="Preview of your room" className="mx-auto max-h-64 w-full rounded-2xl object-cover" />
-                    <span className="mt-3 block text-xs text-muted">Click to change the photo</span>
+                    <div className="relative overflow-hidden rounded-2xl bg-bg">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={image} alt="Preview of your room" className={`mx-auto max-h-64 w-full object-cover ${loading ? 'brightness-75' : ''}`} />
+                      {loading && (
+                        <>
+                          <div aria-hidden="true" className="dot-grid absolute inset-0" />
+                          <div className="scan-glow" />
+                          <div className="scan-line" />
+                        </>
+                      )}
+                    </div>
+                    {!loading && <span className="mt-3 block text-xs text-muted">Click to change the photo</span>}
                   </>
                 ) : (
                   <>
@@ -163,7 +206,7 @@ export default function EstimateEN() {
               <button type="submit" disabled={loading || !city.trim() || !image} className="btn-glow w-full rounded-xl bg-accent py-4 font-semibold text-white hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-40">
                 {loading ? 'Working out the costs…' : 'Get my estimate'}
               </button>
-              <p role="status" className="text-center text-xs text-muted">{loading ? 'This usually takes 20–40 seconds. Keep this page open.' : 'Your photo is analysed by AI and is not saved on our servers.'}</p>
+              {loading ? <ProgressBar city={city.trim()} /> : <p role="status" className="text-center text-xs text-muted">Your photo is analysed by AI and is not saved on our servers.</p>}
             </form>
           </section>
         )}
