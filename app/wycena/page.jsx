@@ -1,6 +1,7 @@
 'use client'
 
 import Brand from '../components/Brand'
+import ShareQuote from '../components/ShareQuote'
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
@@ -243,6 +244,8 @@ export default function WycenaPage() {
               <div className="text-xs font-semibold text-muted uppercase tracking-widest mb-1">Czas realizacji</div>
               <div className="text-2xl font-extrabold text-ink">{wynik.czas_realizacji}</div>
             </div>
+            <div className="flex flex-wrap items-center gap-3">
+            <ShareQuote pomieszczenie={pomieszczenie} miasto={miasto.trim()} min={wynik.total_min} max={wynik.total_max} />
             {plan === 'pro' ? (
               quoteId && (
                 <a
@@ -262,6 +265,7 @@ export default function WycenaPage() {
                 Raport PDF w planie Pro →
               </a>
             ) : null}
+            </div>
           </div>
         </div>
       </main>

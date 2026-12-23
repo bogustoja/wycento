@@ -6,6 +6,9 @@ const BASE = "https://wycento.app";
 // `new Date()` ustawiało datę builda przy każdym deployu — Google przestaje wtedy ufać lastmod.
 const UPDATED = new Date("2026-11-24");
 
+const CHANGED = new Date("2026-12-23");
+const CHANGED_PATHS = ["/ile-kosztuje-remont-mieszkania", "/ile-kosztuje-wykonczenie-mieszkania", "/cennik-uslug-remontowych", "/regulamin", "/prywatnosc"];
+
 const PATHS = [
   "",
   "/kalkulator-remontu",
@@ -15,6 +18,8 @@ const PATHS = [
   "/wycena-remontu-warszawa",
   "/wycena-remontu-krakow",
   "/ile-kosztuje-remont-mieszkania",
+  "/ile-kosztuje-wykonczenie-mieszkania",
+  "/cennik-uslug-remontowych",
   "/wycena-remontu-wroclaw",
   "/wycena-remontu-gdansk",
   "/wycena-remontu-poznan",
@@ -28,6 +33,6 @@ const PATHS = [
 export default function sitemap(): MetadataRoute.Sitemap {
   return PATHS.map((path) => ({
     url: BASE + path,
-    lastModified: path === "/ile-kosztuje-remont-mieszkania" ? new Date("2026-12-23") : UPDATED,
+    lastModified: CHANGED_PATHS.includes(path) ? CHANGED : UPDATED,
   }));
 }

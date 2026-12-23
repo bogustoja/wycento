@@ -2,6 +2,8 @@
 export const SEO_LINKS = [
   { href: '/kalkulator-remontu', label: 'Kalkulator remontu' },
   { href: '/ile-kosztuje-remont-mieszkania', label: 'Remont mieszkania' },
+  { href: '/ile-kosztuje-wykonczenie-mieszkania', label: 'Stan deweloperski' },
+  { href: '/cennik-uslug-remontowych', label: 'Cennik robocizny' },
   { href: '/ile-kosztuje-remont-lazienki', label: 'Remont łazienki' },
   { href: '/ile-kosztuje-remont-kuchni', label: 'Remont kuchni' },
   { href: '/wycena-remontu-pokoju', label: 'Remont pokoju' },

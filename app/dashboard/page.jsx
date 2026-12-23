@@ -2,6 +2,7 @@
 
 import Brand from '../components/Brand'
 import Spotlight from '../components/Spotlight'
+import QuoteDetails from '../components/QuoteDetails'
 
 import { useEffect, useState, Suspense } from 'react'
 import { createClient } from '../lib/supabase'
@@ -254,25 +255,36 @@ function Dashboard() {
           ) : (
             <div className="divide-y divide-line">
               {quotes.map((q) => (
-                <div key={q.id} className="px-6 py-4 flex items-center justify-between hover:bg-surface-2 transition">
-                  <div className="flex items-center gap-4">
-                    <div aria-hidden="true" className="w-10 h-10 bg-accent-2/10 border border-accent-2/30 text-accent-2 rounded-xl flex items-center justify-center font-bold flex-shrink-0">
-                      {(q.pomieszczenie || '?').charAt(0).toUpperCase()}
+                <details key={q.id} className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 transition hover:bg-surface-2 [&::-webkit-details-marker]:hidden">
+                    <div className="flex min-w-0 items-center gap-4">
+                      <div aria-hidden="true" className="w-10 h-10 bg-accent-2/10 border border-accent-2/30 text-accent-2 rounded-xl flex items-center justify-center font-bold flex-shrink-0">
+                        {(q.pomieszczenie || '?').charAt(0).toUpperCase()}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="font-medium text-ink text-sm">{q.pomieszczenie}</div>
+                        <div className="text-xs text-muted">{q.miasto} · {formatDate(q.created_at)}</div>
+                      </div>
                     </div>
-                    <div>
-                      <div className="font-medium text-ink text-sm">{q.pomieszczenie}</div>
-                      <div className="text-xs text-muted">{q.miasto} · {formatDate(q.created_at)}</div>
+                    <div className="text-right">
+                      <div className="whitespace-nowrap font-bold tabular-nums text-ink text-sm">
+                        {q.wynik.total_min?.toLocaleString('pl-PL')} – {q.wynik.total_max?.toLocaleString('pl-PL')} zł
+                      </div>
+                      <div className="mt-0.5 text-xs text-accent-2">
+                        <span className="group-open:hidden">Pokaż szczegóły</span>
+                        <span className="hidden group-open:inline">Zwiń</span>
+                      </div>
                     </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="font-bold tabular-nums text-ink text-sm">
-                      {q.wynik.total_min?.toLocaleString('pl-PL')} – {q.wynik.total_max?.toLocaleString('pl-PL')} zł
-                    </div>
-                    {plan === 'pro' && (
-                      <a href={`/api/pdf?id=${q.id}`} target="_blank" rel="noopener" className="inline-block text-xs text-accent-2 font-medium mt-0.5 py-2 hover:underline">PDF ↓</a>
+                  </summary>
+                  <QuoteDetails wynik={q.wynik} />
+                  <div className="bg-bg px-6 pb-5 text-sm font-semibold">
+                    {plan === 'pro' ? (
+                      <a href={`/api/pdf?id=${q.id}`} target="_blank" rel="noopener" className="text-accent-2 hover:underline">Pobierz PDF ↓</a>
+                    ) : (
+                      <a href="/pro" className="text-accent-2 hover:underline">Raport PDF w planie Pro →</a>
                     )}
                   </div>
-                </div>
+                </details>
               ))}
             </div>
           )}
