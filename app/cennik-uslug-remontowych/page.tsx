@@ -18,7 +18,7 @@ export default function CennikUslug() {
       intro="Dostałeś ofertę i nie wiesz, czy stawki są normalne? Poniżej orientacyjne ceny samej robocizny dla średniej wielkości miasta. W kalkulatorze policzysz całość razem z materiałami."
       ctaNav="Wyceń swój remont →"
       stawkiTitle="Ceny robocizny brutto"
-      stawkiNote="Stawki orientacyjne dla miasta 100–300 tys. mieszkańców, bez materiałów. W Warszawie licz ok. 20–35% więcej niż w mniejszych miastach."
+      stawkiNote="Stawki orientacyjne dla miasta 100–300 tys. mieszkańców, bez materiałów. W Warszawie licz ok. 25–40% więcej niż w mniejszych miastach."
       stawki={[
         { name: 'Malowanie, 2 warstwy', min: 20, max: 35, jednostka: 'zł/m²' },
         { name: 'Gładź gipsowa', min: 40, max: 56, jednostka: 'zł/m²' },
