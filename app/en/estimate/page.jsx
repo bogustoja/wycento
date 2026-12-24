@@ -104,7 +104,7 @@ export default function EstimateEN() {
       const res = await wyceńRemont(form)
       if (!res || res.error) setError(res?.error || 'Something went wrong. Please try again.')
       else {
-        setResult({ wynik: res.wynik, room, city: city.trim() })
+        setResult({ wynik: res.wynik, id: res.quoteId, room, city: city.trim() })
         window.scrollTo(0, 0)
         loadAccount()
       }
@@ -119,6 +119,10 @@ export default function EstimateEN() {
     await createClient().auth.signOut()
     window.location.href = '/en'
   }
+
+  // PDF is part of the paid plan, as on the Polish site.
+  const pro = account?.plan === 'pro'
+  const pdfLink = (id) => pro && id && <a href={`/api/pdf?id=${id}`} target="_blank" rel="noopener" className="text-sm font-semibold text-accent-2 hover:underline">Download PDF ↓</a>
 
   const noCredits = error === 'BRAK_KREDYTOW' || (account?.plan === 'free' && account.credits === 0)
 
@@ -147,6 +151,7 @@ export default function EstimateEN() {
             <div className="flex flex-wrap gap-3">
               <button onClick={() => { setResult(null); setImage(null) }} className="btn-glow rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white hover:bg-accent-hover">New estimate</button>
               <ShareQuote uk pomieszczenie={result.room} miasto={result.city} min={result.wynik.total_min} max={result.wynik.total_max} />
+              <span className="self-center">{pdfLink(result.id)}</span>
             </div>
           </section>
         ) : noCredits ? (
@@ -226,6 +231,7 @@ export default function EstimateEN() {
                     <span className="whitespace-nowrap font-bold tabular-nums">{widelki(q.wynik, q.wynik.total_min, q.wynik.total_max)}</span>
                   </summary>
                   <QuoteDetails wynik={q.wynik} />
+                  {pro && <div className="bg-bg px-6 pb-5">{pdfLink(q.id)}</div>}
                 </details>
               ))}
             </div>

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import LogoIcon from '../components/LogoIcon'
+import { UK_LINKS } from '../components/UkGuide'
 import { CONTACT_EMAIL } from '../lib/site'
 import { UK_RATES, UK_TOTALS, gbp } from '../lib/ukRates'
 
@@ -18,6 +19,7 @@ export default function HomeEN() {
           <div className="hidden md:flex items-center gap-8">
             <a href="#how-it-works" className="text-sm text-muted hover:text-ink transition-colors">How it works</a>
             <a href="#prices" className="text-sm text-muted hover:text-ink transition-colors">UK prices</a>
+            <a href="/en/renovation-cost-calculator" className="text-sm text-muted hover:text-ink transition-colors">Calculator</a>
             <Link href="/" className="text-sm text-muted hover:text-ink transition-colors">🇵🇱 Polski</Link>
           </div>
           <div className="flex items-center gap-4">
@@ -49,6 +51,7 @@ export default function HomeEN() {
               <p className="text-lg text-muted leading-relaxed mb-10 max-w-lg">
                 Upload a photo of your room and enter your town. You get a min–max estimate in pounds, based on typical UK price guides and adjusted for your region, before you call a contractor.
               </p>
+              <a href="/en/renovation-cost-calculator" className="mb-10 -mt-4 inline-block text-sm font-semibold text-accent-2 underline-offset-4 hover:underline">No photo to hand? Use the calculator, no sign-up →</a>
               <div className="flex items-center gap-6">
                 <div><div className="font-serif text-2xl font-bold">30s</div><div className="text-xs text-muted">estimate time</div></div>
                 <div className="w-px h-8 bg-surface-2" />
@@ -156,7 +159,8 @@ export default function HomeEN() {
             <span className="font-serif text-lg font-bold text-accent-2">To</span>
             <span className="text-muted text-sm ml-2">· Made in Poland 🇵🇱</span>
           </div>
-          <div className="flex gap-6 text-sm text-muted">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted">
+            {UK_LINKS.map((l) => <a key={l.href} href={l.href} className="hover:text-ink">{l.label}</a>)}
             <a href="/en/terms" className="hover:text-ink">Terms</a>
             <a href="/en/privacy" className="hover:text-ink">Privacy</a>
             <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-ink">Contact</a>

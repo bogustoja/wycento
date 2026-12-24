@@ -6,8 +6,8 @@ const BASE = "https://wycento.app";
 // `new Date()` ustawiało datę builda przy każdym deployu — Google przestaje wtedy ufać lastmod.
 const UPDATED = new Date("2026-11-24");
 
-const CHANGED = new Date("2026-12-23");
-const CHANGED_PATHS = ["/dla-ekip", "/ile-kosztuje-remont-mieszkania", "/ile-kosztuje-wykonczenie-mieszkania", "/cennik-uslug-remontowych", "/regulamin", "/prywatnosc", "/en", "/en/terms", "/en/privacy"];
+const CHANGED = new Date("2026-12-24");
+const CHANGED_PATHS = ["/en/renovation-cost-calculator", "/en/bathroom-renovation-cost", "/en/kitchen-renovation-cost", "/dla-ekip", "/ile-kosztuje-remont-mieszkania", "/ile-kosztuje-wykonczenie-mieszkania", "/cennik-uslug-remontowych", "/regulamin", "/prywatnosc", "/en", "/en/terms", "/en/privacy"];
 
 const PATHS = [
   "",
@@ -27,6 +27,9 @@ const PATHS = [
   "/wycena-remontu-lodz",
   "/wycena-remontu-katowice",
   "/en",
+  "/en/renovation-cost-calculator",
+  "/en/bathroom-renovation-cost",
+  "/en/kitchen-renovation-cost",
   "/en/terms",
   "/en/privacy",
   "/regulamin",

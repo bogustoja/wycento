@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     'koszt remontu 2026',
     'kosztorys remontu online',
   ],
-  alternates: { canonical: `${SITE_URL}/kalkulator-remontu` },
+  alternates: { canonical: `${SITE_URL}/kalkulator-remontu`, languages: { 'pl-PL': '/kalkulator-remontu', en: '/en/renovation-cost-calculator' } },
   openGraph: {
     title: 'Kalkulator remontu 2026 — WyceńTo',
     description: 'Policz koszt remontu łazienki, kuchni, pokoju lub mieszkania. Za darmo, bez logowania, ze stawkami dla Twojego miasta.',
