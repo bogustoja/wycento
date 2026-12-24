@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import SeoLanding from '../components/SeoLanding'
 
 export const metadata: Metadata = {
-  title: 'Wycena remontu Poznań — ceny 2026 | WyceńTo',
-  description: 'Ile kosztuje remont w Poznaniu w 2026? Stawki glazurnika, malarza, hydraulika i elektryka, przykładowe koszty łazienki, kuchni i pokoju. Darmowy kalkulator i wycena ze zdjęcia.',
+  title: 'Wycena remontu Poznań 2026 — ceny za m² i kalkulator',
+  description: 'Remont łazienki 5 m² w Poznaniu to ok. 18 000–36 000 zł, pokoju 16 m² ok. 7 000–12 000 zł. Stawki glazurnika, malarza i hydraulika. Kalkulator bez logowania.',
 }
 
 export default function WycenaPoznan() {
@@ -14,7 +14,7 @@ export default function WycenaPoznan() {
       badge="Poznań · Ceny 2026"
       h1="Wycena remontu w Poznaniu —"
       h1Accent="ile to kosztuje w 2026?"
-      intro="Poznań ma niskie bezrobocie i dużo budów, więc dobre ekipy są zajęte, a stawki są o ok. 15–20% wyższe niż w mniejszych miastach Wielkopolski. Poniżej aktualne widełki robocizny i przykładowe koszty całych pomieszczeń."
+      intro="Poznań ma niskie bezrobocie i dużo budów, więc dobre ekipy są zajęte, a stawki są o ok. 15–25% wyższe niż w mniejszych miastach Wielkopolski. Poniżej aktualne widełki robocizny i przykładowe koszty całych pomieszczeń."
       ctaNav="Wyceń remont w Poznaniu →"
       stawkiTitle="Stawki robocizny w Poznaniu 2026"
       stawkiNote="Ceny brutto za robociznę (hydraulik i elektryk z drobnym materiałem), stan na listopad 2026. Górna granica to trudne podłoże, duży format płytek albo krótki termin."
@@ -29,9 +29,9 @@ export default function WycenaPoznan() {
       ]}
       przykladyTitle="Przykładowe koszty remontu w Poznaniu"
       przyklady={[
-        { room: 'Łazienka 5 m²', range: '18 000 – 30 000 zł', note: 'pełny remont z materiałami, średni standard' },
-        { room: 'Kuchnia 10 m²', range: '24 000 – 48 000 zł', note: 'z meblami na wymiar, bez AGD' },
-        { room: 'Pokój 16 m²', range: '7 000 – 14 000 zł', note: 'gładzie, malowanie, panele' },
+        { room: 'Łazienka 5 m²', range: '18 000 – 36 000 zł', note: 'pełny remont z materiałami, średni standard' },
+        { room: 'Kuchnia 10 m²', range: '25 000 – 47 000 zł', note: 'z meblami, bez AGD' },
+        { room: 'Pokój 16 m²', range: '7 000 – 12 000 zł', note: 'gładzie, malowanie, panele' },
       ]}
       lokalneTitle="Na co uważać przy remoncie w Poznaniu"
       lokalne={[
@@ -41,7 +41,7 @@ export default function WycenaPoznan() {
         'Wywóz gruzu i wniesienie materiałów bez windy to osobne pozycje. Dopytaj, czy są w ofercie.',
       ]}
       faq={[
-        { q: 'Ile kosztuje remont łazienki w Poznaniu?', a: 'Pełny remont łazienki 4–6 m² w średnim standardzie to w Poznaniu zwykle 17 000–31 000 zł z materiałami. Wykończenie od stanu deweloperskiego bez skuwania jest tańsze o ok. 2–4 tys. zł.' },
+        { q: 'Ile kosztuje remont łazienki w Poznaniu?', a: 'Pełny remont łazienki 5 m² w średnim standardzie to w Poznaniu zwykle 18 000–36 000 zł z materiałami. Wykończenie od stanu deweloperskiego bez skuwania jest tańsze o ok. 2–4 tys. zł.' },
         { q: 'Ile bierze glazurnik w Poznaniu za m²?', a: 'Za standardowe płytki najczęściej 110–165 zł/m² brutto. Gres wielkoformatowy 60×120 i większy to zwykle 160–250 zł/m².' },
         { q: 'Ile kosztuje malowanie mieszkania w Poznaniu?', a: 'Dwie warstwy to ok. 22–34 zł za m² ściany i sufitu. Mieszkanie 50 m² w bloku ma ok. 150–170 m² do malowania, więc robocizna to ok. 3 500–5 500 zł plus farby.' },
         { q: 'Czy wycena ze zdjęcia jest dokładna?', a: 'To wycena orientacyjna, jaką doświadczony wykonawca poda po obejrzeniu zdjęcia, dlatego dostajesz widełki min–max. Dokładny kosztorys zrobi ekipa po wizycie na miejscu.' },

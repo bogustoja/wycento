@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import SeoLanding from '../components/SeoLanding'
 
 export const metadata: Metadata = {
-  title: 'Wycena remontu Łódź — ceny 2026 | WyceńTo',
-  description: 'Ile kosztuje remont w Łodzi w 2026? Stawki glazurnika, malarza, hydraulika i elektryka, koszty łazienki, kuchni i pokoju w bloku i kamienicy. Darmowy kalkulator i wycena ze zdjęcia.',
+  title: 'Wycena remontu Łódź 2026 — ceny za m² i kalkulator',
+  description: 'Remont łazienki 5 m² w Łodzi to ok. 17 000–34 000 zł, pokoju 16 m² ok. 6 000–11 000 zł. Stawki glazurnika, malarza i hydraulika. Kalkulator bez logowania.',
 }
 
 export default function WycenaLodz() {
@@ -14,7 +14,7 @@ export default function WycenaLodz() {
       badge="Łódź · Ceny 2026"
       h1="Wycena remontu w Łodzi —"
       h1Accent="ile to kosztuje w 2026?"
-      intro="Łódź jest wyraźnie tańsza od Warszawy, choć leży godzinę drogi od niej. Robocizna kosztuje tu zwykle o 25–35% mniej. Dużo mieszkań to jednak stare kamienice, w których remont potrafi zaskoczyć. Poniżej aktualne widełki i przykładowe koszty."
+      intro="Łódź jest wyraźnie tańsza od Warszawy, choć leży godzinę drogi od niej. Robociznę liczymy tu o ok. 20% niżej. Dużo mieszkań to jednak stare kamienice, w których remont potrafi zaskoczyć. Poniżej aktualne widełki i przykładowe koszty."
       ctaNav="Wyceń remont w Łodzi →"
       stawkiTitle="Stawki robocizny w Łodzi 2026"
       stawkiNote="Ceny brutto za robociznę (hydraulik i elektryk z drobnym materiałem), stan na listopad 2026. W kamienicach licz się z górną granicą widełek."
@@ -29,9 +29,9 @@ export default function WycenaLodz() {
       ]}
       przykladyTitle="Przykładowe koszty remontu w Łodzi"
       przyklady={[
-        { room: 'Łazienka 5 m²', range: '15 000 – 27 000 zł', note: 'pełny remont z materiałami, średni standard' },
-        { room: 'Kuchnia 10 m²', range: '20 000 – 42 000 zł', note: 'z meblami na wymiar, bez AGD' },
-        { room: 'Pokój 16 m²', range: '6 000 – 12 000 zł', note: 'gładzie, malowanie, panele' },
+        { room: 'Łazienka 5 m²', range: '17 000 – 34 000 zł', note: 'pełny remont z materiałami, średni standard' },
+        { room: 'Kuchnia 10 m²', range: '24 000 – 45 000 zł', note: 'z meblami, bez AGD' },
+        { room: 'Pokój 16 m²', range: '6 000 – 11 000 zł', note: 'gładzie, malowanie, panele' },
       ]}
       lokalneTitle="Na co uważać przy remoncie w Łodzi"
       lokalne={[
@@ -41,9 +41,9 @@ export default function WycenaLodz() {
         'Bloki na Widzewie, Retkini i Teofilowie to zwykle wielka płyta: piony i wentylacja wyznaczają, gdzie może stać wanna czy prysznic.',
       ]}
       faq={[
-        { q: 'Ile kosztuje remont łazienki w Łodzi?', a: 'Pełny remont łazienki 4–6 m² w średnim standardzie to w Łodzi zwykle 14 000–28 000 zł z materiałami. W kamienicy z drewnianym stropem lub nowymi podejściami wod-kan koszt rośnie.' },
+        { q: 'Ile kosztuje remont łazienki w Łodzi?', a: 'Pełny remont łazienki 5 m² w średnim standardzie to w Łodzi zwykle 17 000–34 000 zł z materiałami. W kamienicy z drewnianym stropem lub nowymi podejściami wod-kan koszt rośnie.' },
         { q: 'Ile bierze glazurnik w Łodzi za m²?', a: 'Za standardowe płytki najczęściej 95–145 zł/m² brutto. Gres wielkoformatowy to zwykle 140–220 zł/m².' },
-        { q: 'Czy remont w Łodzi jest tańszy niż w Warszawie?', a: 'Tak, robocizna jest zwykle o 25–35% tańsza. Materiały kosztują podobnie w całej Polsce, więc przy drogiej armaturze różnica w całej kwocie jest mniejsza.' },
+        { q: 'Czy remont w Łodzi jest tańszy niż w Warszawie?', a: 'Tak, robocizna jest zwykle o ok. 20% tańsza. Materiały kosztują podobnie w całej Polsce, więc przy drogiej armaturze różnica w całej kwocie jest mniejsza.' },
         { q: 'Czy wycena ze zdjęcia jest dokładna?', a: 'To wycena orientacyjna, jaką doświadczony wykonawca poda po obejrzeniu zdjęcia, dlatego dostajesz widełki min–max. Dokładny kosztorys zrobi ekipa po wizycie na miejscu.' },
       ]}
       ctaTitle="Wycena Twojego remontu w Łodzi"

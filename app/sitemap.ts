@@ -7,7 +7,7 @@ const BASE = "https://wycento.app";
 const UPDATED = new Date("2026-11-24");
 
 const CHANGED = new Date("2026-12-24");
-const CHANGED_PATHS = ["/wycena-remontu-warszawa", "/wycena-remontu-krakow", "/wycena-remontu-wroclaw", "/wycena-remontu-gdansk", "/en/renovation-cost-calculator", "/en/bathroom-renovation-cost", "/en/kitchen-renovation-cost", "/dla-ekip", "/ile-kosztuje-remont-mieszkania", "/ile-kosztuje-wykonczenie-mieszkania", "/cennik-uslug-remontowych", "/regulamin", "/prywatnosc", "/en", "/en/terms", "/en/privacy"];
+const CHANGED_PATHS = ["/wycena-remontu-poznan", "/wycena-remontu-lodz", "/wycena-remontu-katowice", "/wycena-remontu-warszawa", "/wycena-remontu-krakow", "/wycena-remontu-wroclaw", "/wycena-remontu-gdansk", "/en/renovation-cost-calculator", "/en/bathroom-renovation-cost", "/en/kitchen-renovation-cost", "/dla-ekip", "/ile-kosztuje-remont-mieszkania", "/ile-kosztuje-wykonczenie-mieszkania", "/cennik-uslug-remontowych", "/regulamin", "/prywatnosc", "/en", "/en/terms", "/en/privacy"];
 
 const PATHS = [
   "",
