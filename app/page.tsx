@@ -68,7 +68,7 @@ const ICONS = {
 
 const STEPS = [
   { n: '01', icon: ICONS.camera, title: 'Zrób zdjęcie', desc: 'Sfotografuj pomieszczenie z progu, przy dobrym świetle. Im więcej widać, tym węższe widełki.' },
-  { n: '02', icon: ICONS.pin, title: 'Podaj miasto', desc: 'Robocizna w Warszawie i w Radomiu różni się o 20–35%. Liczymy według stawek z Twojej okolicy.' },
+  { n: '02', icon: ICONS.pin, title: 'Podaj miasto', desc: 'Robocizna w Warszawie jest o 25–40% droższa niż w średnim mieście. Liczymy według stawek z Twojej okolicy.' },
   { n: '03', icon: ICONS.list, title: 'Dostań kosztorys', desc: 'Pozycja po pozycji: robocizna, materiały i koszty dodatkowe, z widełkami min–max.' },
 ]
 
@@ -160,7 +160,7 @@ export default function Home() {
             </div>
             <div className="lift rounded-3xl border border-line bg-surface p-7 md:col-span-2">
               <h3 className="mb-2 text-lg font-bold">Ceny lokalne</h3>
-              <p className="text-[15px] leading-relaxed text-ink-2">Stawki robocizny w Warszawie są o 20–35% wyższe niż w mniejszych miastach. Uwzględniamy to.</p>
+              <p className="text-[15px] leading-relaxed text-ink-2">Stawki robocizny w Warszawie są o 25–40% wyższe niż w średnim mieście. Uwzględniamy to.</p>
             </div>
             <div className="lift rounded-3xl border border-line bg-surface p-7 md:col-span-2">
               <h3 className="mb-2 text-lg font-bold">Czas realizacji</h3>

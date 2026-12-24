@@ -125,7 +125,7 @@ export default function KalkulatorRemontu() {
             {MIASTA.map((m) => (
               <div key={m.name} className="flex items-center justify-between rounded-xl border border-line bg-surface px-5 py-4">
                 <span className="text-sm text-ink-2">{m.name}</span>
-                <span className="ml-4 font-serif text-lg font-bold">{m.value}</span>
+                <span className="ml-4 whitespace-nowrap font-serif text-lg font-bold">{m.value}</span>
               </div>
             ))}
           </div>
@@ -162,7 +162,7 @@ export default function KalkulatorRemontu() {
             href="/login?nowe=1&utm_source=kalkulator&utm_medium=bottom"
             className="inline-block rounded-xl bg-accent px-7 py-3.5 font-semibold text-white transition hover:bg-accent-hover hover:text-white"
           >
-            Wyceń ze zdjęcia za darmo →
+            Wyceń ze zdjęcia →
           </a>
         </div>
       </div>

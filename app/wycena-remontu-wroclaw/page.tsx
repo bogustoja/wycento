@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import SeoLanding from '../components/SeoLanding'
 
 export const metadata: Metadata = {
-  title: 'Wycena remontu Wrocław — ceny 2026 | WyceńTo',
-  description: 'Ile kosztuje remont we Wrocławiu w 2026? Stawki glazurnika, malarza, hydraulika i elektryka, przykładowe koszty łazienki, kuchni i pokoju. Wycena ze zdjęcia w 30 sekund.',
+  title: 'Wycena remontu Wrocław 2026 — ceny za m² i kalkulator',
+  description: 'Remont łazienki 5 m² we Wrocławiu to ok. 18 000–36 000 zł, pokoju 16 m² ok. 7 000–12 000 zł. Stawki glazurnika, malarza i hydraulika. Kalkulator bez logowania.',
 }
 
 export default function WycenaWroclaw() {
@@ -29,9 +29,9 @@ export default function WycenaWroclaw() {
       ]}
       przykladyTitle="Przykładowe koszty remontu we Wrocławiu"
       przyklady={[
-        { room: 'Łazienka 5 m²', range: '18 000 – 30 000 zł', note: 'pełny remont z materiałami, średni standard' },
-        { room: 'Kuchnia 10 m²', range: '25 000 – 50 000 zł', note: 'z meblami na wymiar, bez AGD' },
-        { room: 'Pokój 16 m²', range: '7 000 – 15 000 zł', note: 'gładzie, malowanie, panele' },
+        { room: 'Łazienka 5 m²', range: '18 000 – 36 000 zł', note: 'pełny remont z materiałami, średni standard' },
+        { room: 'Kuchnia 10 m²', range: '25 000 – 47 000 zł', note: 'z meblami, bez AGD' },
+        { room: 'Pokój 16 m²', range: '7 000 – 12 000 zł', note: 'gładzie, malowanie, panele' },
       ]}
       lokalneTitle="Na co uważać przy remoncie we Wrocławiu"
       lokalne={[
@@ -41,7 +41,7 @@ export default function WycenaWroclaw() {
         'Wywóz gruzu i transport materiałów na wyższe piętra bez windy to osobne pozycje — dopytaj, czy są w ofercie.',
       ]}
       faq={[
-        { q: 'Ile kosztuje remont łazienki we Wrocławiu?', a: 'Pełny remont łazienki 4–6 m² w średnim standardzie to we Wrocławiu zwykle 18 000–32 000 zł razem z materiałami. W kamienicy z wymianą pionów i wyrównaniem ścian kwota rośnie.' },
+        { q: 'Ile kosztuje remont łazienki we Wrocławiu?', a: 'Pełny remont łazienki 4–6 m² w średnim standardzie to we Wrocławiu zwykle 18 000–36 000 zł razem z materiałami. W kamienicy z wymianą pionów i wyrównaniem ścian kwota rośnie.' },
         { q: 'Ile bierze glazurnik we Wrocławiu za m²?', a: 'Za układanie standardowych płytek najczęściej 115–170 zł/m² brutto. Gres i duże formaty (60×120 i większe) to zwykle 165–260 zł/m², mozaika jeszcze więcej.' },
         { q: 'Ile kosztuje malowanie mieszkania we Wrocławiu?', a: 'Malowanie dwiema warstwami to ok. 23–35 zł za m² ściany. Pokój 16 m² ma ok. 50–55 m² ścian i sufitu, więc sama robocizna wychodzi ok. 1 200–1 900 zł plus farby.' },
         { q: 'Czy wycena ze zdjęcia jest dokładna?', a: 'To wycena orientacyjna — taka, jaką doświadczony wykonawca poda po obejrzeniu zdjęcia. Dlatego dostajesz widełki min–max, a nie jedną liczbę. Dokładny kosztorys zrobi ekipa po wizycie na miejscu.' },

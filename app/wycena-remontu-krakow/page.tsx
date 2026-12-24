@@ -1,131 +1,56 @@
-import RenovationCalculator from '../components/RenovationCalculator'
-import { SeoFooter } from '../components/SeoLanding'
-import SiteHeader from '../components/SiteHeader'
-
 import type { Metadata } from 'next'
+import SeoLanding from '../components/SeoLanding'
 
 export const metadata: Metadata = {
-  title: 'Wycena remontu Kraków — ceny 2026 | WyceńTo',
-  description: 'Ile kosztuje remont w Krakowie? Aktualne stawki robocizny 2026. Różnice między dzielnicami — Stare Miasto, Krowodrza, Nowa Huta. Wycena ze zdjęcia.',
-  keywords: ['wycena remontu Kraków', 'ile kosztuje remont Kraków', 'ceny remontu Kraków 2026', 'kosztorys remontu Kraków', 'remont mieszkania Kraków cena'],
+  title: 'Wycena remontu Kraków 2026 — ceny za m² i kalkulator',
+  description: 'Remont łazienki 5 m² w Krakowie to ok. 18 000–36 000 zł, pokoju 16 m² ok. 7 000–12 000 zł. Stawki glazurnika, malarza i hydraulika. Kalkulator bez logowania.',
 }
-
-const DZIELNICE = [
-  { name: 'Stare Miasto, Kazimierz, Podgórze', mnoznik: '+20–30%' },
-  { name: 'Krowodrza, Bronowice, Zwierzyniec', mnoznik: '+15–25%' },
-  { name: 'Prądnik Czerwony, Czyżyny', mnoznik: '+10–18%' },
-  { name: 'Nowa Huta, Swoszowice', mnoznik: '+5–12%' },
-]
-
-const ITEMS = [
-  { name: 'Glazurnik — płytki standardowe (m²)', min: 105, max: 170, jednostka: 'zł/m²' },
-  { name: 'Malarz — 2 warstwy (m² ściany)', min: 22, max: 35, jednostka: 'zł/m²' },
-  { name: 'Hydraulik (punkt wodny lub kanalizacyjny)', min: 350, max: 850, jednostka: 'zł/pkt' },
-  { name: 'Elektryk (nowy punkt)', min: 190, max: 300, jednostka: 'zł/pkt' },
-  { name: 'Posadzkarz — panele (m²)', min: 45, max: 70, jednostka: 'zł/m²' },
-  { name: 'Wywóz gruzu (m³)', min: 180, max: 380, jednostka: 'zł/m³' },
-]
 
 export default function WycenaKrakow() {
   return (
-    <main className="min-h-screen bg-bg text-ink">
-      <SiteHeader cta={{ href: '/login?nowe=1', label: 'Wyceń remont w Krakowie →' }} />
-
-      <div className="max-w-4xl mx-auto px-6 py-12">
-        <div className="mb-12">
-          <div className="inline-flex items-center gap-2 bg-surface border border-line rounded-full px-3 py-1 mb-6 text-xs font-semibold text-muted">
-            Kraków · Ceny 2026
-          </div>
-          <h1 className="font-serif text-4xl md:text-5xl font-bold leading-tight mb-5">
-            Wycena remontu w Krakowie —<br />
-            <span className="text-accent-2">ile to naprawdę kosztuje?</span>
-          </h1>
-          <p className="text-lg text-muted leading-relaxed max-w-2xl">
-            Kraków należy do najdroższych rynków remontowych w Polsce. Stawki w centrum są zbliżone do Warszawy, ale poza Starym Miastem różnica jest już znacząca. Poniżej aktualne widełki i orientacyjne różnice między dzielnicami.
-          </p>
-        </div>
-
-        <div className="bg-surface rounded-2xl p-7 mb-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-          <div>
-            <div className="text-xs font-semibold text-accent-2 uppercase tracking-widest mb-2">Wycena ze zdjęcia · Kraków</div>
-            <div className="font-serif text-xl font-bold text-white mb-1">Wrzuć zdjęcie, wpisz miasto</div>
-            <div className="text-sm text-muted">Widełki z podziałem na robociznę i materiały w ok. 30 sekund, za darmo.</div>
-          </div>
-          <a href="/login?nowe=1" className="flex-shrink-0 bg-accent text-white px-6 py-3.5 rounded-xl font-semibold text-sm hover:bg-accent-hover transition shadow-lg shadow-accent/30 whitespace-nowrap">
-            Wyceń za darmo →
-          </a>
-        </div>
-
-        <RenovationCalculator initialRoom="lazienka" initialCity="duze" title="Kalkulator remontu — stawki dla Krakowa" />
-
-        <section className="mb-12">
-          <h2 className="font-serif text-2xl font-bold mb-2">Stawki robocizny w Krakowie 2026</h2>
-          <p className="text-muted text-sm mb-6">Widełki dla sprawdzonych ekip z Krakowa, stan na listopad 2026. Ceny niższe niż podane często oznaczają brak doświadczenia lub pracę bez faktury.</p>
-          <div className="bg-surface border border-line rounded-2xl overflow-hidden">
-            <div className="divide-y divide-line">
-              {ITEMS.map((item) => (
-                <div key={item.name} className="px-6 py-4 flex justify-between items-center">
-                  <span className="text-sm text-ink-2">{item.name}</span>
-                  <span className="font-semibold text-sm text-ink tabular-nums whitespace-nowrap ml-4">
-                    {item.min} – {item.max} {item.jednostka}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="font-serif text-2xl font-bold mb-2">Różnice między dzielnicami Krakowa</h2>
-          <p className="text-muted text-sm mb-6">Porównanie do średniej krajowej. Ekipy z centrum mają wyższe koszty dojazdu i parkowania.</p>
-          <div className="bg-surface border border-line rounded-2xl overflow-hidden">
-            <div className="px-6 py-3 bg-bg border-b border-line grid grid-cols-2">
-              <span className="text-xs font-semibold text-muted uppercase tracking-wide">Dzielnica</span>
-              <span className="text-xs font-semibold text-muted uppercase tracking-wide text-right">Różnica vs. średnia krajowa</span>
-            </div>
-            <div className="divide-y divide-line">
-              {DZIELNICE.map((d) => (
-                <div key={d.name} className="px-6 py-4 grid grid-cols-2 items-center">
-                  <span className="text-sm text-ink-2">{d.name}</span>
-                  <span className="text-sm font-semibold text-accent-2 text-right">{d.mnoznik}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="font-serif text-2xl font-bold mb-6">Przykładowe koszty remontów w Krakowie</h2>
-          <div className="grid md:grid-cols-3 gap-4">
-            {[
-              { room: 'Łazienka 5m²', range: '18 000 – 30 000 zł', note: 'z materiałami, średni standard' },
-              { room: 'Kuchnia 12m²', range: '26 000 – 50 000 zł', note: 'ze sprzętem i meblami' },
-              { room: 'Pokój 16m²', range: '7 000 – 16 000 zł', note: 'malowanie + podłoga + gładzie' },
-            ].map((item) => (
-              <div key={item.room} className="bg-surface border border-line rounded-xl p-5">
-                <div className="text-xs font-semibold text-muted uppercase tracking-wide mb-2">{item.room}</div>
-                <div className="font-serif text-xl font-bold text-ink mb-1">{item.range}</div>
-                <div className="text-xs text-muted">{item.note}</div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="bg-surface-2 border border-line rounded-2xl p-8 text-center">
-          <h2 className="font-serif text-2xl font-bold mb-3">Wycena Twojego remontu w Krakowie</h2>
-          <p className="text-muted text-sm mb-6 max-w-lg mx-auto">
-            Wrzuć zdjęcie pomieszczenia i wpisz „Kraków”. Nasz system poda widełki z uwzględnieniem lokalnych stawek — 3 pierwsze wyceny za darmo.
-          </p>
-          <a href="/login?nowe=1" className="inline-flex items-center gap-2 bg-accent text-white px-8 py-4 rounded-xl font-semibold hover:bg-accent-hover transition shadow-lg shadow-accent/30">
-            Wyceń mój remont w Krakowie →
-          </a>
-          <div className="flex justify-center gap-5 mt-4 text-xs text-muted">
-            <span>✓ Bez karty kredytowej</span><span>✓ Wynik w 30 sekund</span><span>✓ 3 wyceny gratis</span>
-          </div>
-        </section>
-      </div>
-
-      <SeoFooter current="/wycena-remontu-krakow" />
-    </main>
+    <SeoLanding
+      calculator={{ room: 'lazienka', city: 'duze', title: 'Kalkulator remontu — stawki dla Krakowa' }}
+      path="/wycena-remontu-krakow"
+      badge="Kraków · Ceny 2026"
+      h1="Wycena remontu w Krakowie —"
+      h1Accent="ile to kosztuje w 2026?"
+      intro="Kraków jest droższy niż większość miast w Polsce, ale zwykle tańszy od Warszawy. Robociznę liczymy tu o 15–25% wyżej niż w średnim mieście. Sprawdź stawki, policz swój remont i porównaj wynik z ofertą ekipy."
+      ctaNav="Wyceń remont w Krakowie →"
+      stawkiTitle="Stawki robocizny w Krakowie 2026"
+      stawkiNote="Ceny brutto za robociznę (hydraulik i elektryk — z drobnym materiałem), sprawdzone w grudniu 2026. Dolna granica to prosty zakres, górna — krzywe ściany, duży format płytek albo pilny termin."
+      stawki={[
+        { name: 'Glazurnik — płytki standardowe', min: 115, max: 180, jednostka: 'zł/m²' },
+        { name: 'Glazurnik — gres, duży format', min: 165, max: 270, jednostka: 'zł/m²' },
+        { name: 'Malarz — 2 warstwy', min: 22, max: 38, jednostka: 'zł/m²' },
+        { name: 'Gładź gipsowa', min: 48, max: 68, jednostka: 'zł/m²' },
+        { name: 'Panele — montaż', min: 45, max: 75, jednostka: 'zł/m²' },
+        { name: 'Hydraulik — punkt wod-kan', min: 400, max: 850, jednostka: 'zł/pkt' },
+        { name: 'Elektryk — nowy punkt', min: 180, max: 300, jednostka: 'zł/pkt' },
+      ]}
+      przykladyTitle="Przykładowe koszty remontu w Krakowie"
+      przyklady={[
+        { room: 'Łazienka 5 m²', range: '18 000 – 36 000 zł', note: 'pełny remont z materiałami, średni standard' },
+        { room: 'Kuchnia 10 m²', range: '25 000 – 47 000 zł', note: 'z meblami, bez AGD' },
+        { room: 'Pokój 16 m²', range: '7 000 – 12 000 zł', note: 'gładzie, malowanie, panele' },
+      ]}
+      lokalneTitle="Na co uważać przy remoncie w Krakowie"
+      lokalne={[
+        'W kamienicach na Starym Mieście, Kazimierzu i Podgórzu ściany rzadko trzymają kąt, a instalacje bywają stare. Dolicz wyrównanie podłoża, zanim porównasz oferty.',
+        'Jeśli budynek jest pod ochroną konserwatora, wymiana okien czy zmiany w układzie mieszkania mogą wymagać zgody. Zapytaj o to zarządcę przed zamówieniem okien.',
+        'W starej części Nowej Huty mieszkania bywają wyższe niż w blokach z płyty. Więcej m² ścian to więcej gładzi i malowania przy tym samym metrażu podłogi.',
+        'W blokach z wielkiej płyty, na przykład w Mistrzejowicach, Bieńczycach czy na Prądniku, sprawdź przed skuciem przebieg pionów i wentylacji.',
+        'Na wąskich ulicach w centrum ustal wcześniej wjazd, parkowanie i miejsce na gruz. Bez tego ekipa doliczy to później.',
+      ]}
+      faq={[
+        { q: 'Ile kosztuje remont łazienki w Krakowie?', a: 'Pełny remont łazienki 5 m² w średnim standardzie to w Krakowie zwykle 18 000–36 000 zł razem z materiałami. W kamienicy z wymianą instalacji kwota rośnie.' },
+        { q: 'Ile bierze glazurnik w Krakowie za m²?', a: 'Za standardowe płytki najczęściej 115–180 zł/m² brutto. Gres i duże formaty to zwykle 165–270 zł/m².' },
+        { q: 'Ile kosztuje remont mieszkania 50 m² w Krakowie?', a: 'Generalny remont 50 m² w średnim standardzie, z łazienką i meblami kuchennymi, wychodzi w naszym kalkulatorze na ok. 58 000–110 000 zł.' },
+        { q: 'Czy remont w Krakowie jest tańszy niż w Warszawie?', a: 'Zwykle tak, ale różnica dotyczy tylko robocizny. Płytki, meble i armatura kosztują podobnie, więc cały remont łazienki jest tańszy o kilka procent, a nie o jedną trzecią.' },
+        { q: 'Czy wycena ze zdjęcia jest dokładna?', a: 'To wycena orientacyjna, dlatego dostajesz widełki min–max. Dokładny kosztorys zrobi ekipa po wizycie na miejscu.' },
+      ]}
+      ctaTitle="Wycena Twojego remontu w Krakowie"
+      ctaText="Wrzuć zdjęcie pomieszczenia i wpisz „Kraków”. Dostaniesz widełki z podziałem na robociznę, materiały i koszty, których nie widać na zdjęciu."
+      ctaButton="Wyceń mój remont →"
+    />
   )
 }

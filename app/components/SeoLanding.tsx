@@ -13,6 +13,15 @@ export type Faq = { q: string; a: string }
 
 export { SEO_LINKS }
 
+// Linki w treści: pełna nazwa tematu mówi Google (i ludziom) więcej niż skrót w stopce.
+const RELATED = [
+  { href: '/ile-kosztuje-remont-mieszkania', label: 'Ile kosztuje remont mieszkania' },
+  { href: '/ile-kosztuje-remont-lazienki', label: 'Ile kosztuje remont łazienki' },
+  { href: '/wycena-remontu-pokoju', label: 'Ile kosztuje remont pokoju' },
+  { href: '/cennik-uslug-remontowych', label: 'Cennik usług remontowych 2026' },
+  { href: '/ile-kosztuje-wykonczenie-mieszkania', label: 'Koszt wykończenia mieszkania' },
+]
+
 export function FaqJsonLd({ faq }: { faq: Faq[] }) {
   const data = {
     '@context': 'https://schema.org',
@@ -90,7 +99,7 @@ export default function SeoLanding(p: Props) {
               <div key={s.name} className="px-6 py-4 flex justify-between items-center">
                 <span className="text-sm text-ink-2">{s.name}</span>
                 <span className="font-semibold text-sm tabular-nums whitespace-nowrap ml-4">
-                  {s.min.toLocaleString('pl-PL')} – {s.max.toLocaleString('pl-PL')} {s.jednostka}
+                  {s.min.toLocaleString('pl-PL', { useGrouping: 'always' })} – {s.max.toLocaleString('pl-PL', { useGrouping: 'always' })} {s.jednostka}
                 </span>
               </div>
             ))}
@@ -136,13 +145,24 @@ export default function SeoLanding(p: Props) {
           </div>
         </section>
 
+        <section className="mb-12">
+          <h2 className="font-serif text-2xl font-bold mb-4">Sprawdź też</h2>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {RELATED.filter((l) => l.href !== p.path).slice(0, 4).map((l) => (
+              <a key={l.href} href={l.href} className="flex items-center justify-between gap-4 rounded-xl border border-line bg-surface px-5 py-4 text-sm font-semibold text-ink transition-colors hover:border-accent-2 hover:text-accent-2">
+                {l.label}<span aria-hidden="true" className="text-accent-2">→</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
         <section className="bg-surface-2 border border-line rounded-2xl p-8 text-center">
           <h2 className="font-serif text-2xl font-bold mb-3">{p.ctaTitle}</h2>
           <p className="text-muted text-sm mb-6 max-w-lg mx-auto">{p.ctaText}</p>
           <a href="/login?nowe=1" className="inline-flex items-center gap-2 bg-accent text-white px-8 py-4 rounded-xl font-semibold hover:bg-accent-hover transition shadow-lg shadow-accent/30">
             {p.ctaButton}
           </a>
-          <div className="flex justify-center gap-5 mt-4 text-xs text-muted">
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-1 mt-4 text-xs text-muted">
             <span>✓ Bez karty</span><span>✓ Wynik w ok. 30 s</span><span>✓ 3 wyceny gratis</span>
           </div>
         </section>

@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import SeoLanding from '../components/SeoLanding'
 
 export const metadata: Metadata = {
-  title: 'Wycena remontu Gdańsk, Gdynia, Sopot — ceny 2026 | WyceńTo',
-  description: 'Ile kosztuje remont w Trójmieście w 2026? Stawki glazurnika, malarza, hydraulika i elektryka w Gdańsku, przykładowe koszty łazienki, kuchni i pokoju. Wycena ze zdjęcia.',
+  title: 'Wycena remontu Gdańsk, Gdynia, Sopot 2026 — ceny za m²',
+  description: 'Remont łazienki 5 m² w Trójmieście to ok. 18 000–36 000 zł, pokoju 16 m² ok. 7 000–12 000 zł. Stawki glazurnika, malarza i hydraulika. Kalkulator bez logowania.',
 }
 
 export default function WycenaGdansk() {
@@ -29,9 +29,9 @@ export default function WycenaGdansk() {
       ]}
       przykladyTitle="Przykładowe koszty remontu w Trójmieście"
       przyklady={[
-        { room: 'Łazienka 5 m²', range: '18 000 – 31 000 zł', note: 'pełny remont z materiałami, średni standard' },
-        { room: 'Kuchnia 10 m²', range: '25 000 – 50 000 zł', note: 'z meblami na wymiar, bez AGD' },
-        { room: 'Pokój 16 m²', range: '7 000 – 15 000 zł', note: 'gładzie, malowanie, panele' },
+        { room: 'Łazienka 5 m²', range: '18 000 – 36 000 zł', note: 'pełny remont z materiałami, średni standard' },
+        { room: 'Kuchnia 10 m²', range: '25 000 – 47 000 zł', note: 'z meblami, bez AGD' },
+        { room: 'Pokój 16 m²', range: '7 000 – 12 000 zł', note: 'gładzie, malowanie, panele' },
       ]}
       lokalneTitle="Na co uważać przy remoncie w Trójmieście"
       lokalne={[
@@ -41,7 +41,7 @@ export default function WycenaGdansk() {
         'Wywóz gruzu i wniesienie materiałów na wyższe piętra bez windy to osobne pozycje — dopytaj, czy są w ofercie.',
       ]}
       faq={[
-        { q: 'Ile kosztuje remont łazienki w Gdańsku?', a: 'Pełny remont łazienki 4–6 m² w średnim standardzie to w Trójmieście zwykle 18 000–33 000 zł razem z materiałami. W kamienicy z wymianą pionów kwota rośnie.' },
+        { q: 'Ile kosztuje remont łazienki w Gdańsku?', a: 'Pełny remont łazienki 4–6 m² w średnim standardzie to w Trójmieście zwykle 18 000–36 000 zł razem z materiałami. W kamienicy z wymianą pionów kwota rośnie.' },
         { q: 'Ile bierze glazurnik w Gdańsku za m²?', a: 'Za standardowe płytki najczęściej 115–175 zł/m² brutto. Gres i duże formaty to zwykle 165–260 zł/m².' },
         { q: 'Czy w Gdyni i Sopocie ceny są inne niż w Gdańsku?', a: 'Stawki ekip w całym Trójmieście są zbliżone, bo te same firmy pracują w trzech miastach. Różnice wynikają bardziej ze stanu budynku i zakresu prac niż z miasta.' },
         { q: 'Czy wycena ze zdjęcia jest dokładna?', a: 'To wycena orientacyjna — taka, jaką doświadczony wykonawca poda po obejrzeniu zdjęcia. Dlatego dostajesz widełki min–max. Dokładny kosztorys zrobi ekipa po wizycie na miejscu.' },

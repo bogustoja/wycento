@@ -80,7 +80,7 @@ export default function RemontPokoju() {
                 <div key={item.name} className="px-6 py-4 flex justify-between items-center">
                   <span className="text-sm text-ink-2">{item.name}</span>
                   <span className="font-semibold text-sm text-ink tabular-nums whitespace-nowrap ml-4">
-                    {item.min.toLocaleString('pl-PL')} – {item.max.toLocaleString('pl-PL')} zł
+                    {item.min.toLocaleString('pl-PL', { useGrouping: 'always' })} – {item.max.toLocaleString('pl-PL', { useGrouping: 'always' })} zł
                   </span>
                 </div>
               ))}

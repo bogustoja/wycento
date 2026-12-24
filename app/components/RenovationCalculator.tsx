@@ -12,8 +12,8 @@ import {
   type Zakres,
 } from '../lib/calc'
 
-const zl = (n: number) => `${Math.round(n).toLocaleString('pl-PL')} zł`
-const range = (a: number, b: number) => `${zl(a)} – ${zl(b)}`
+const zl = (n: number) => `${Math.round(n).toLocaleString('pl-PL', { useGrouping: 'always' })} zł`
+const range = (a: number, b: number) => `${Math.round(a).toLocaleString('pl-PL', { useGrouping: 'always' })} – ${zl(b)}`
 
 type Props = {
   initialRoom?: Room
@@ -151,7 +151,7 @@ export default function RenovationCalculator({ initialRoom = 'lazienka', initial
           {result ? (
             <div className="rounded-2xl border border-accent bg-surface-2 p-6">
               <div className="text-xs font-semibold uppercase tracking-widest text-muted">Szacunkowy koszt z materiałami</div>
-              <div className="mt-1 font-serif text-3xl font-extrabold text-ink sm:text-4xl">{range(result.total.min, result.total.max)}</div>
+              <div className="mt-1 whitespace-nowrap font-serif text-[clamp(1.3rem,5.9vw,1.875rem)] font-extrabold tabular-nums text-ink">{range(result.total.min, result.total.max)}</div>
               <div className="mt-2 text-sm text-ink-2">
                 Robocizna: <strong className="text-ink">{range(result.robocizna.min, result.robocizna.max)}</strong>
                 <br />
@@ -184,7 +184,7 @@ export default function RenovationCalculator({ initialRoom = 'lazienka', initial
                   href="/login?nowe=1&utm_source=kalkulator&utm_medium=cta"
                   className="mt-3 inline-block rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white transition hover:bg-accent-hover hover:text-white"
                 >
-                  Wyceń ze zdjęcia za darmo →
+                  Wyceń ze zdjęcia →
                 </a>
               </div>
             </div>

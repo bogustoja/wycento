@@ -30,6 +30,8 @@ export default function SiteFooter({ current }: { current?: string }) {
           <div>
             <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted">WyceńTo</h2>
             <ul className="flex flex-col gap-2 text-sm">
+              <li><a href="/dla-ekip" aria-current={current === '/dla-ekip' ? 'page' : undefined} className="text-ink-2 transition-colors hover:text-accent-2">Dla ekip remontowych</a></li>
+              <li><a href="/en" lang="en" className="text-ink-2 transition-colors hover:text-accent-2">English version (UK)</a></li>
               <li><a href="/regulamin" aria-current={current === '/regulamin' ? 'page' : undefined} className="text-ink-2 transition-colors hover:text-accent-2">Regulamin</a></li>
               <li><a href="/prywatnosc" aria-current={current === '/prywatnosc' ? 'page' : undefined} className="text-ink-2 transition-colors hover:text-accent-2">Polityka prywatności</a></li>
               <li><a href={`mailto:${CONTACT_EMAIL}`} className="text-ink-2 transition-colors hover:text-accent-2">{CONTACT_EMAIL}</a></li>

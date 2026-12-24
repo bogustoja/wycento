@@ -85,7 +85,7 @@ export default function RemontKuchni() {
                 <div key={item.name} className="px-6 py-4 flex justify-between items-center">
                   <span className="text-sm text-ink-2">{item.name}</span>
                   <span className="font-semibold text-sm text-ink tabular-nums whitespace-nowrap ml-4">
-                    {item.min.toLocaleString('pl-PL')} – {item.max.toLocaleString('pl-PL')} zł
+                    {item.min.toLocaleString('pl-PL', { useGrouping: 'always' })} – {item.max.toLocaleString('pl-PL', { useGrouping: 'always' })} zł
                   </span>
                 </div>
               ))}
@@ -139,7 +139,7 @@ export default function RemontKuchni() {
           <a href="/login?nowe=1" className="inline-flex items-center gap-2 bg-accent text-white px-8 py-4 rounded-xl font-semibold hover:bg-accent-hover transition shadow-lg shadow-accent/30">
             Wyceń moją kuchnię za darmo →
           </a>
-          <div className="flex justify-center gap-5 mt-4 text-xs text-muted">
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-1 mt-4 text-xs text-muted">
             <span>✓ Bez karty kredytowej</span>
             <span>✓ Wynik w 30 sekund</span>
             <span>✓ 3 wyceny gratis</span>

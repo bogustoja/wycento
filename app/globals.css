@@ -221,3 +221,8 @@ input:-webkit-autofill:focus {
   /* Elementy z pętli i wejścia pokazujemy od razu w pełni, bez zatrzymania na przygaszonej klatce. */
   .cycle-in, .cycle-row, .rise, .float-y, .pulse-dot { animation: none !important; }
 }
+
+/* iPhone powiększa stronę przy kliknięciu w pole z tekstem mniejszym niż 16 px. */
+@media (max-width: 640px) {
+  input, select, textarea { font-size: 16px; }
+}

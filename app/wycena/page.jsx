@@ -180,7 +180,7 @@ export default function WycenaPage() {
                 <div key={i} className="px-6 py-4 flex justify-between items-center">
                   <span className="text-sm text-ink-2">{item.name}</span>
                   <span className="font-semibold text-ink text-sm tabular-nums whitespace-nowrap ml-4">
-                    {item.min.toLocaleString('pl-PL')} – {item.max.toLocaleString('pl-PL')} {item.jednostka}
+                    {item.min.toLocaleString('pl-PL', { useGrouping: 'always' })} – {item.max.toLocaleString('pl-PL', { useGrouping: 'always' })} {item.jednostka}
                   </span>
                 </div>
               ))}
@@ -188,7 +188,7 @@ export default function WycenaPage() {
             <div className="px-6 py-5 bg-accent text-white flex justify-between items-center gap-3 flex-wrap">
               <span className="font-semibold">Łącznie</span>
               <span className="text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums whitespace-nowrap">
-                {wynik.total_min.toLocaleString('pl-PL')} – {wynik.total_max.toLocaleString('pl-PL')} zł
+                {wynik.total_min.toLocaleString('pl-PL', { useGrouping: 'always' })} – {wynik.total_max.toLocaleString('pl-PL', { useGrouping: 'always' })} zł
               </span>
             </div>
           </div>
@@ -273,7 +273,7 @@ export default function WycenaPage() {
           <div className="min-w-0 bg-surface border border-line rounded-3xl p-5 sm:p-8">
             <h2 className="text-xl font-bold text-ink mb-6">Twoje pomieszczenie</h2>
 
-            <div className="flex gap-3 mb-6">
+            <div className="flex flex-col sm:flex-row gap-3 mb-6">
               <label htmlFor="miasto" className="sr-only">Miasto lub kod pocztowy</label>
               <input
                 id="miasto"
@@ -284,7 +284,7 @@ export default function WycenaPage() {
                 placeholder="Miasto lub kod pocztowy"
                 value={miasto}
                 onChange={(e) => setMiasto(e.target.value)}
-                className="min-w-0 flex-1 bg-bg border border-line-strong rounded-xl px-4 py-3 text-sm text-ink placeholder-muted outline-none focus:border-accent-2 focus:ring-2 focus:ring-accent-2/20 transition"
+                className="min-w-0 sm:flex-1 bg-bg border border-line-strong rounded-xl px-4 py-3 text-sm text-ink placeholder-muted outline-none focus:border-accent-2 focus:ring-2 focus:ring-accent-2/20 transition"
               />
               <label htmlFor="pomieszczenie" className="sr-only">Rodzaj pomieszczenia</label>
               <select
@@ -315,7 +315,7 @@ export default function WycenaPage() {
                 placeholder="np. położyć płytki na podłodze, wymienić wannę na prysznic, pomalować ściany i wymienić okno..."
                 value={opis}
                 onChange={(e) => setOpis(e.target.value)}
-                rows={3}
+                rows={4}
                 className="w-full bg-bg border border-line-strong rounded-xl px-4 py-3 text-sm text-ink placeholder-muted outline-none focus:border-accent-2 focus:ring-2 focus:ring-accent-2/20 transition resize-none"
               />
             </div>
@@ -398,7 +398,7 @@ export default function WycenaPage() {
                 ].map((item, i) => (
                   <div key={i} className="px-6 py-3 flex justify-between items-center">
                     <span className="text-sm text-ink-2">{item.name}</span>
-                    <span className="text-sm font-semibold text-ink tabular-nums">{item.min.toLocaleString('pl-PL')} – {item.max.toLocaleString('pl-PL')} zł</span>
+                    <span className="ml-4 whitespace-nowrap text-sm font-semibold text-ink tabular-nums">{item.min.toLocaleString('pl-PL', { useGrouping: 'always' })} – {item.max.toLocaleString('pl-PL', { useGrouping: 'always' })} zł</span>
                   </div>
                 ))}
               </div>
@@ -412,7 +412,7 @@ export default function WycenaPage() {
               <h3 className="text-lg font-bold text-ink mb-5">Co bierzemy pod uwagę</h3>
               <div className="space-y-4">
                 {[
-                  { t: 'Lokalizacja', d: 'Stawki w Warszawie są 20–35% wyższe niż w mniejszych miastach.' },
+                  { t: 'Lokalizacja', d: 'Stawki w Warszawie są o 25–40% wyższe niż w średnim mieście.' },
                   { t: 'Ukryte koszty', d: 'Wywóz gruzu, folia, taśmy, kleje — wszystko w wycenie.' },
                   { t: 'Widełki, nie liczba', d: 'Przedział min-max bo remont zawsze ma zmienne.' },
                   { t: 'Co zrobić przy okazji', d: 'Wiemy kiedy warto coś wymienić teraz zamiast płacić dwa razy.' },

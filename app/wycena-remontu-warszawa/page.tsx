@@ -1,131 +1,56 @@
-import RenovationCalculator from '../components/RenovationCalculator'
-import { SeoFooter } from '../components/SeoLanding'
-import SiteHeader from '../components/SiteHeader'
-
 import type { Metadata } from 'next'
+import SeoLanding from '../components/SeoLanding'
 
 export const metadata: Metadata = {
-  title: 'Wycena remontu Warszawa — ceny 2026 | WyceńTo',
-  description: 'Ile kosztuje remont w Warszawie? Aktualne stawki robocizny i materiałów na 2026 rok. Wycena ze zdjęcia w 30 sekund.',
-  keywords: ['wycena remontu Warszawa', 'ile kosztuje remont Warszawa', 'ceny remontu Warszawa 2026', 'kosztorys remontu Warszawa', 'remont mieszkania Warszawa cena'],
+  title: 'Wycena remontu Warszawa 2026 — ceny za m² i kalkulator',
+  description: 'Remont łazienki 5 m² w Warszawie to ok. 19 000–39 000 zł, pokoju 16 m² ok. 7 000–13 000 zł. Stawki glazurnika, malarza i hydraulika. Kalkulator bez logowania.',
 }
-
-const DZIELNICE = [
-  { name: 'Śródmieście, Mokotów, Żoliborz', mnoznik: '+25–35%' },
-  { name: 'Ursynów, Wilanów, Wola', mnoznik: '+20–30%' },
-  { name: 'Praga Południe, Białołęka', mnoznik: '+15–25%' },
-  { name: 'Targówek, Rembertów, Wawer', mnoznik: '+10–20%' },
-]
-
-const ITEMS = [
-  { name: 'Glazurnik — płytki standardowe (m²)', min: 120, max: 280, jednostka: 'zł/m²' },
-  { name: 'Malarz — 2 warstwy (m² ściany)', min: 30, max: 50, jednostka: 'zł/m²' },
-  { name: 'Hydraulik (punkt wodny lub kanalizacyjny)', min: 400, max: 1000, jednostka: 'zł/pkt' },
-  { name: 'Elektryk (nowy punkt)', min: 180, max: 350, jednostka: 'zł/pkt' },
-  { name: 'Posadzkarz — panele (m²)', min: 50, max: 90, jednostka: 'zł/m²' },
-  { name: 'Wywóz gruzu (m³)', min: 200, max: 450, jednostka: 'zł/m³' },
-]
 
 export default function WycenaWarszawa() {
   return (
-    <main className="min-h-screen bg-bg text-ink">
-      <SiteHeader cta={{ href: '/login?nowe=1', label: 'Wyceń remont w Warszawie →' }} />
-
-      <div className="max-w-4xl mx-auto px-6 py-12">
-        <div className="mb-12">
-          <div className="inline-flex items-center gap-2 bg-surface border border-line rounded-full px-3 py-1 mb-6 text-xs font-semibold text-muted">
-            Warszawa · Ceny 2026
-          </div>
-          <h1 className="font-serif text-4xl md:text-5xl font-bold leading-tight mb-5">
-            Wycena remontu w Warszawie —<br />
-            <span className="text-accent-2">ile to naprawdę kosztuje?</span>
-          </h1>
-          <p className="text-lg text-muted leading-relaxed max-w-2xl">
-            Warszawa jest najdroższym miastem remontowym w Polsce. Stawki robocizny są tu zwykle 15–35% wyższe niż średnia krajowa — i różnią się znacząco między dzielnicami. Poniżej aktualne widełki, żebyś wiedział, czego się spodziewać.
-          </p>
-        </div>
-
-        <div className="bg-surface rounded-2xl p-7 mb-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-          <div>
-            <div className="text-xs font-semibold text-accent-2 uppercase tracking-widest mb-2">Wycena ze zdjęcia · Warszawa</div>
-            <div className="font-serif text-xl font-bold text-white mb-1">Wrzuć zdjęcie, wpisz miasto</div>
-            <div className="text-sm text-muted">Widełki z podziałem na robociznę i materiały w ok. 30 sekund, za darmo.</div>
-          </div>
-          <a href="/login?nowe=1" className="flex-shrink-0 bg-accent text-white px-6 py-3.5 rounded-xl font-semibold text-sm hover:bg-accent-hover transition shadow-lg shadow-accent/30 whitespace-nowrap">
-            Wyceń za darmo →
-          </a>
-        </div>
-
-        <RenovationCalculator initialRoom="lazienka" initialCity="warszawa" title="Kalkulator remontu — stawki dla Warszawy" />
-
-        <section className="mb-12">
-          <h2 className="font-serif text-2xl font-bold mb-2">Stawki robocizny w Warszawie 2026</h2>
-          <p className="text-muted text-sm mb-6">Widełki dla doświadczonych ekip, stan na listopad 2026. Tańsze oferty zazwyczaj oznaczają brak doświadczenia lub szarą strefę bez gwarancji.</p>
-          <div className="bg-surface border border-line rounded-2xl overflow-hidden">
-            <div className="divide-y divide-line">
-              {ITEMS.map((item) => (
-                <div key={item.name} className="px-6 py-4 flex justify-between items-center">
-                  <span className="text-sm text-ink-2">{item.name}</span>
-                  <span className="font-semibold text-sm text-ink tabular-nums whitespace-nowrap ml-4">
-                    {item.min} – {item.max} {item.jednostka}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="font-serif text-2xl font-bold mb-2">Różnice między dzielnicami</h2>
-          <p className="text-muted text-sm mb-6">Porównanie do średniej krajowej. Ekipy z centralnych dzielnic pracują drożej — krótszy dojazd, wyższe koszty życia wykonawców.</p>
-          <div className="bg-surface border border-line rounded-2xl overflow-hidden">
-            <div className="px-6 py-3 bg-bg border-b border-line grid grid-cols-2">
-              <span className="text-xs font-semibold text-muted uppercase tracking-wide">Dzielnica</span>
-              <span className="text-xs font-semibold text-muted uppercase tracking-wide text-right">Różnica vs. średnia krajowa</span>
-            </div>
-            <div className="divide-y divide-line">
-              {DZIELNICE.map((d) => (
-                <div key={d.name} className="px-6 py-4 grid grid-cols-2 items-center">
-                  <span className="text-sm text-ink-2">{d.name}</span>
-                  <span className="text-sm font-semibold text-accent-2 text-right">{d.mnoznik}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="mb-12">
-          <h2 className="font-serif text-2xl font-bold mb-6">Przykładowe koszty remontów w Warszawie</h2>
-          <div className="grid md:grid-cols-3 gap-4">
-            {[
-              { room: 'Łazienka 5m²', range: '22 000 – 36 000 zł', note: 'z materiałami, średni standard' },
-              { room: 'Kuchnia 12m²', range: '30 000 – 60 000 zł', note: 'ze sprzętem i meblami' },
-              { room: 'Pokój 16m²', range: '8 000 – 18 000 zł', note: 'malowanie + podłoga + gładzie' },
-            ].map((item) => (
-              <div key={item.room} className="bg-surface border border-line rounded-xl p-5">
-                <div className="text-xs font-semibold text-muted uppercase tracking-wide mb-2">{item.room}</div>
-                <div className="font-serif text-xl font-bold text-ink mb-1">{item.range}</div>
-                <div className="text-xs text-muted">{item.note}</div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="bg-surface-2 border border-line rounded-2xl p-8 text-center">
-          <h2 className="font-serif text-2xl font-bold mb-3">Wycena Twojego remontu w Warszawie</h2>
-          <p className="text-muted text-sm mb-6 max-w-lg mx-auto">
-            Wrzuć zdjęcie pomieszczenia i wpisz „Warszawa”. Nasz system poda widełki z uwzględnieniem lokalnych stawek — 3 pierwsze wyceny za darmo.
-          </p>
-          <a href="/login?nowe=1" className="inline-flex items-center gap-2 bg-accent text-white px-8 py-4 rounded-xl font-semibold hover:bg-accent-hover transition shadow-lg shadow-accent/30">
-            Wyceń mój remont w Warszawie →
-          </a>
-          <div className="flex justify-center gap-5 mt-4 text-xs text-muted">
-            <span>✓ Bez karty kredytowej</span><span>✓ Wynik w 30 sekund</span><span>✓ 3 wyceny gratis</span>
-          </div>
-        </section>
-      </div>
-
-      <SeoFooter current="/wycena-remontu-warszawa" />
-    </main>
+    <SeoLanding
+      calculator={{ room: 'lazienka', city: 'warszawa', title: 'Kalkulator remontu — stawki dla Warszawy' }}
+      path="/wycena-remontu-warszawa"
+      badge="Warszawa · Ceny 2026"
+      h1="Wycena remontu w Warszawie —"
+      h1Accent="ile to kosztuje w 2026?"
+      intro="Warszawa należy do najdroższych miast na remont w Polsce. Liczymy tu robociznę o 25–40% wyżej niż w średnim mieście, a materiały tak samo jak wszędzie. Poniżej policzysz swój remont i porównasz stawki z ofertą, którą dostałeś."
+      ctaNav="Wyceń remont w Warszawie →"
+      stawkiTitle="Stawki robocizny w Warszawie 2026"
+      stawkiNote="Ceny brutto za robociznę (hydraulik i elektryk — z drobnym materiałem), sprawdzone w grudniu 2026. Dolna granica to prosty zakres, górna — trudne podłoże, pilny termin albo dojazd do ścisłego centrum."
+      stawki={[
+        { name: 'Glazurnik — płytki standardowe', min: 130, max: 220, jednostka: 'zł/m²' },
+        { name: 'Glazurnik — gres, duży format', min: 190, max: 320, jednostka: 'zł/m²' },
+        { name: 'Malarz — 2 warstwy', min: 25, max: 45, jednostka: 'zł/m²' },
+        { name: 'Gładź gipsowa', min: 50, max: 75, jednostka: 'zł/m²' },
+        { name: 'Panele — montaż', min: 50, max: 90, jednostka: 'zł/m²' },
+        { name: 'Hydraulik — punkt wod-kan', min: 500, max: 1000, jednostka: 'zł/pkt' },
+        { name: 'Elektryk — nowy punkt', min: 190, max: 350, jednostka: 'zł/pkt' },
+      ]}
+      przykladyTitle="Przykładowe koszty remontu w Warszawie"
+      przyklady={[
+        { room: 'Łazienka 5 m²', range: '19 000 – 39 000 zł', note: 'pełny remont z materiałami, średni standard' },
+        { room: 'Kuchnia 10 m²', range: '26 000 – 50 000 zł', note: 'z meblami, bez AGD' },
+        { room: 'Pokój 16 m²', range: '7 000 – 13 000 zł', note: 'gładzie, malowanie, panele' },
+      ]}
+      lokalneTitle="Na co uważać przy remoncie w Warszawie"
+      lokalne={[
+        'Kamienice na Pradze, w Śródmieściu i na Ochocie często mają krzywe ściany i starą instalację. Wyrównanie podłoża i nowe przewody potrafią podnieść koszt łazienki o kilka tysięcy złotych.',
+        'W blokach z wielkiej płyty, na przykład na Ursynowie, Bemowie czy Bródnie, sprawdź przed skuciem, którędy idą piony i wentylacja. Przesunięcie odpływu bywa najdroższą częścią łazienki.',
+        'W nowych osiedlach na Białołęce, w Wilanowie czy na Woli odpada skuwanie, ale dochodzi wyrównanie ścian i posadzek po deweloperze. Policz to jako wykończenie, a nie remont.',
+        'W centrum dopytaj, kto płaci za parkowanie busa i miejsce na kontener na gruz. To częsta dopłata poza ofertą.',
+        'Godziny głośnych prac i zmiany w pionach uzgodnij ze wspólnotą lub spółdzielnią, zanim wejdzie ekipa.',
+      ]}
+      faq={[
+        { q: 'Ile kosztuje remont łazienki w Warszawie?', a: 'Pełny remont łazienki 5 m² w średnim standardzie to w Warszawie zwykle 19 000–39 000 zł razem z materiałami. Górna granica dotyczy starych instalacji i droższych płytek.' },
+        { q: 'Ile bierze glazurnik w Warszawie za m²?', a: 'Za układanie standardowych płytek najczęściej 130–220 zł/m² brutto. Gres i duże formaty (60×120 i większe) to zwykle 190–320 zł/m².' },
+        { q: 'Ile kosztuje remont mieszkania 50 m² w Warszawie?', a: 'Generalny remont 50 m² w średnim standardzie, z łazienką i meblami kuchennymi, wychodzi w naszym kalkulatorze na ok. 60 000–117 000 zł. Przy wymianie wszystkich instalacji kwota rośnie.' },
+        { q: 'Czy cena zależy od dzielnicy?', a: 'Mniej, niż się wydaje. Te same ekipy pracują w całym mieście, więc o cenie bardziej decyduje stan budynku, piętro bez windy, parkowanie i zakres prac niż sama dzielnica.' },
+        { q: 'Czy wycena ze zdjęcia jest dokładna?', a: 'To wycena orientacyjna, dlatego dostajesz widełki min–max, a nie jedną liczbę. Dokładny kosztorys zrobi ekipa po wizycie na miejscu.' },
+      ]}
+      ctaTitle="Wycena Twojego remontu w Warszawie"
+      ctaText="Wrzuć zdjęcie pomieszczenia i wpisz „Warszawa”. Dostaniesz widełki z podziałem na robociznę, materiały i koszty, których nie widać na zdjęciu."
+      ctaButton="Wyceń mój remont →"
+    />
   )
 }

@@ -72,7 +72,7 @@ export default function UkCalculator({ initialRoom = 'bathroom', title = 'Work o
           {result ? (
             <div className="rounded-2xl border border-accent bg-surface-2 p-6">
               <div className="text-xs font-semibold uppercase tracking-widest text-muted">Estimated cost with materials</div>
-              <div data-testid="uk-total" className="mt-1 text-3xl font-extrabold tabular-nums sm:text-4xl">{range(result.min, result.max)}</div>
+              <div data-testid="uk-total" className="mt-1 whitespace-nowrap text-[clamp(1.3rem,5.9vw,1.875rem)] font-extrabold tabular-nums">{range(result.min, result.max)}</div>
               <ul className="mt-5 divide-y divide-line text-sm">
                 {result.lines.map((l) => (
                   <li key={l.name} className="flex justify-between gap-4 py-2">
